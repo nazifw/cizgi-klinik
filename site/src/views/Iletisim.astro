@@ -1,0 +1,26 @@
+---
+import Layout from '../components/Layout.astro'; import Buton from '../components/Buton.astro'; import Durak from '../components/Durak.astro';
+import { m, yollar, cizgiler, saatler, saatYaz, type Dil } from '../lib/icerik';
+const { dil } = Astro.props as { dil: Dil }; const t = m[dil];
+const a = dil === 'tr' ? 'Çizgi Klinik’ten randevu isteyin: çizginizi ve saatinizi seçin, iletişim bilgilerinizi yazın. Çalışma saatleri ve adres.' : 'Request a visit at Çizgi Klinik: choose your line and time, and leave your contact details. Opening hours and address.';
+const alan = [['ad', t.ad, 'text', 'name', ''], ['telefon', t.telefon, 'tel', 'tel', '0500 000 00 00'], ['eposta', t.eposta, 'email', 'email', dil === 'tr' ? 'ornek@site.com' : 'name@site.com']];
+---
+<Layout dil={dil} baslik={`${t.iletisim} | Çizgi Klinik`} aciklama={a} yollari={yollar.iletisim} aktif="iletisim">
+  <section class="iletisim-hero" aria-labelledby="h1"><div class="kap iki"><h1 id="h1">{t.randevu}</h1><p class="buyuk">{t.ilMetin}</p></div></section>
+  <section class="iletisim" aria-label={t.iletisim}><div class="kap">
+    <div class="form-alani">
+      <form id="form" novalidate data-hata={JSON.stringify(t.hata)}>
+        <p class="form-ozet" role="alert" hidden></p>
+        <div class="form-iki"><p class="alan"><label for="cizgi">{t.hizmet}</label><select id="cizgi" name="cizgi">{cizgiler.map((c) => <option value={c.id} selected={c.id === 'checkup'}>{c.ad[dil]}</option>)}</select></p>
+        <p class="alan"><label for="saat">{t.saat}</label><select id="saat" name="saat">{saatler.map((s) => <option value={s} selected={s === '14.20'}>{saatYaz(s, dil)}</option>)}</select></p></div>
+        {alan.map(([id, ad, type, ac, ph]) => <p class="alan"><label for={id}>{ad}</label><input id={id} name={id} type={type} autocomplete={ac} placeholder={ph || undefined} required aria-describedby={`${id}-h`} /><span class="hata" id={`${id}-h`}></span></p>)}
+        <p class="alan"><label for="mesaj">{t.mesaj} <span>{t.istege}</span></label><textarea id="mesaj" name="mesaj" rows="4"></textarea></p>
+        <p class="alan onay"><label><input type="checkbox" id="onay" name="onay" required aria-describedby="onay-h" /><span>{t.onay}</span></label><span class="hata" id="onay-h"></span></p>
+        <Buton type="submit">{t.gonder}</Buton>
+      </form>
+      <div class="tamam" tabindex="-1" hidden style="--renk:var(--yesil)"><Durak /><div><h2>{t.tamam}</h2><p class="tamam-ozet"></p><p>{t.tamamMetin}</p><Buton tur="ikincil" type="button" class="yeni">{t.yeni}</Buton></div></div>
+    </div>
+    <aside aria-labelledby="ulas"><h2 id="ulas">{t.ulas}</h2><h3>{t.calisma}</h3>{t.saatlerimiz.map((s) => <p>{s}</p>)}<h3>{t.adresB}</h3><p>{t.adres}</p><p class="acil">{t.acil}</p></aside>
+  </div></section>
+</Layout>
+<script>import '../lib/form';</script>

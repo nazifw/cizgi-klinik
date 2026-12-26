@@ -1,0 +1,19 @@
+---
+import Layout from '../components/Layout.astro'; import Buton from '../components/Buton.astro'; import Durak from '../components/Durak.astro'; import Kapanis from '../components/Kapanis.astro'; import Gorsel from '../components/Gorsel.astro';
+import tup from '../assets/tup.jpg';
+import { m, yol, yollar, sure, type Dil, type Cizgi } from '../lib/icerik';
+const { dil, c } = Astro.props as { dil: Dil; c: Cizgi }; const t = m[dil]; const ds = c.duraklar[dil];
+const git = yol(yollar.iletisim[dil]) + `?cizgi=${c.id}`;
+---
+<Layout dil={dil} baslik={`${c.ad[dil]} ${dil === 'tr' ? 'çizgisi' : 'line'} | Çizgi Klinik`} aciklama={c.giris[dil]} yollari={yollar.cizgi(c)} aktif={`cizgi-${c.id}`}>
+  <div class:list={['detay', c.renk]} style={`--renk:var(--${c.renk});--n:${ds.length}`}>
+    <section class="detay-hero" aria-labelledby="h1"><div class="kap detay-ust"><h1 id="h1">{c.ad[dil]}</h1><div><p class="buyuk">{c.giris[dil]}</p><Buton href={git} class="masa">{t.randevu}</Buton></div></div>
+      <div class="yatay masa" aria-hidden="true"><ol class="kap">{ds.map((d) => <li><Durak /><strong>{d.ad}</strong><span>{d.dk} {t.dk}</span></li>)}</ol></div></section>
+    <section class="duraklar" aria-labelledby="durak-b"><div class="kap"><h2 id="durak-b">{t.durakBaslik}</h2>
+      <ol>{ds.map((d) => <li><Durak /><span class="d-sure">{d.dk} {t.dk}</span><h3>{d.ad}</h3><p>{d.uzun}</p><span class="d-oda">{d.oda}</span></li>)}</ol></div></section>
+    <div class="alt-cubuk"><Buton href={git}>{t.randevu}</Buton></div>
+  </div>
+  <section class="hazirlik" aria-labelledby="once-b"><Gorsel src={tup} alt={t.tupAlt} sizes="(min-width: 1024px) 44vw, 100vw" class="hazirlik-foto" />
+    <div class="hazirlik-metin"><h2 id="once-b">{t.once}</h2><ul style={`--renk:var(--${c.renk === 'sari' ? 'murekkep' : c.renk})`}>{t.onceListe.map(([a, b]) => <li><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6"/><path d="M9 17l5 5 10-11"/></svg><div><h3>{a}</h3><p>{b}</p></div></li>)}</ul></div></section>
+  <Kapanis dil={dil} />
+</Layout>

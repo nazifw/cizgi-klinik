@@ -1,0 +1,9 @@
+---
+import Layout from '../components/Layout.astro'; import Buton from '../components/Buton.astro'; import Durak from '../components/Durak.astro';
+import { m, yol, yollar, type Dil } from '../lib/icerik';
+const { dil } = Astro.props as { dil: Dil }; const t = m[dil];
+---
+<Layout dil={dil} baslik={`404 | Çizgi Klinik`} aciklama={t.kayipMetin} yollari={{ tr: '/404.html', en: '/en/404/' }} aktif="yok" noindex>
+  <section class="yok" aria-labelledby="h1"><div class="yok-cizgi" aria-hidden="true"><Durak /><span>404</span></div><div class="kap"><h1 id="h1">{t.kayip}</h1><p class="buyuk">{t.kayipMetin}</p><Buton href={yol(yollar.ana[dil])}>{t.eveDon}</Buton></div></section>
+</Layout>
+{dil === 'tr' && <script is:inline define:vars={{ en: yol('/en/') }}>if (location.pathname.startsWith(en)) location.replace(en + '404/');</script>}

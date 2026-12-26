@@ -1,0 +1,12 @@
+---
+import Layout from '../components/Layout.astro'; import Durak from '../components/Durak.astro'; import Kapanis from '../components/Kapanis.astro'; import Gorsel from '../components/Gorsel.astro';
+import koridor from '../assets/koridor.jpg'; import { m, yollar, type Dil } from '../lib/icerik';
+const { dil } = Astro.props as { dil: Dil }; const t = m[dil];
+const a = dil === 'tr' ? 'Çizgi Klinik’te randevu, karşılama, bekleme ve sonuç adımları nasıl ilerler? Gelmeden, klinikte ve eve dönünce sizi bekleyen duraklar.' : 'How booking, arrival, waiting and results work at Çizgi Klinik: the stops before your visit, at the clinic and back home.';
+---
+<Layout dil={dil} baslik={`${t.nasil} | Çizgi Klinik`} aciklama={a} yollari={yollar.nasil} aktif="nasil">
+  <section class="nasil-hero" aria-labelledby="h1"><Gorsel src={koridor} alt={t.koridorAlt} sizes="100vw" oncelik class="nasil-foto" /><div class="kap"><div class="tabela"><h1 id="h1">{t.nasil}</h1><p class="buyuk">{t.nasilMetin}</p></div></div></section>
+  <section class="adimlar" aria-label={t.nasil}><ol class="kap">{t.adimlar.map((x) => <li><h2>{x[0]}</h2><Durak /><div><h3>{x[1]}</h3><p>{x[2]}</p></div><div><h3>{x[3]}</h3><p>{x[4]}</p></div></li>)}</ol></section>
+  <section class="veri" aria-labelledby="veri-b"><div class="kap"><h2 id="veri-b">{t.veri[0]}<br />{t.veri[1]}</h2><div>{t.sorular.map(([s, c], i) => <details open={i === 0}><summary><h3>{s}</h3><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18"/><path class="dik" d="M12 3v18"/></svg></summary><p>{c}</p></details>)}</div></div></section>
+  <Kapanis dil={dil} />
+</Layout>
