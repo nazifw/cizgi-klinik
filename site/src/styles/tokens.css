@@ -1,0 +1,21 @@
+/* Stil rehberinin (stil_rehberi.psd) tek kaynagi. Baska dosyada sabit renk, punto veya kose degeri kullanilmaz. */
+:root {
+  --sari: #FFC61A; --murekkep: #17201C; --mavi: #1747C9; --kirmizi: #C2331B; --yesil: #0B7348;
+  --beyaz: #FFFFFF; --zemin: #EEF2EF; --cizgi: #CBD4CE; --metin2: #4A5851; --pasif: #DDE3DF; --pasif-metin: #6B7771;
+
+  --f-baslik: 'Overpass', 'Trebuchet MS', sans-serif;
+  --f-metin: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
+  /* Punto / satir: mobil degerden 1440 px tasarim degerine akiskan */
+  --h1: min(10.77vw, clamp(2.25rem, 1.279rem + 5.524vw, 6.25rem)); --h1-l: 1.02;
+  --h2: clamp(2.25rem, 1.786rem + 1.905vw, 3.5rem); --h2-l: 1.08;
+  --h3: 1.5rem; --h3-l: 1.25;
+  --buyuk: clamp(1.0625rem, 0.99rem + 0.3vw, 1.25rem);
+  --govde: clamp(1.0625rem, 1.04rem + 0.09vw, 1.125rem); --govde-l: 1.55;
+  --kucuk: 1rem;
+
+  --b1: 8px; --b2: 12px; --b3: 24px; --b4: 48px; --b5: 96px;
+  --k1: 6px; --k2: 8px; --k3: 12px;
+  --icerik: 1200px; --bosluk: 24px;
+  --kenar: max(24px, calc(50% - var(--icerik) / 2));
+  --egri: cubic-bezier(.16, 1, .3, 1);
+}
