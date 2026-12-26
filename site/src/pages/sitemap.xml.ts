@@ -1,0 +1,3 @@
+import type { APIRoute } from 'astro'; import { sayfalar } from '../lib/sayfalar'; import { yol } from '../lib/icerik';
+export const GET: APIRoute = ({ site }) => { const u = (p: string) => new URL(yol(p), site).href;
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sayfalar.flatMap((s) => [s.tr, s.en].map((p) => `<url><loc>${u(p)}</loc><xhtml:link rel="alternate" hreflang="tr" href="${u(s.tr)}"/><xhtml:link rel="alternate" hreflang="en" href="${u(s.en)}"/></url>`)).join('\n')}\n</urlset>\n`, { headers: { 'Content-Type': 'application/xml' } }); };

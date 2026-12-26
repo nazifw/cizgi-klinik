@@ -1,0 +1,5 @@
+---
+import V from '../../../views/Detay.astro'; import { cizgiler } from '../../../lib/icerik';
+export const getStaticPaths = () => cizgiler.map((c) => ({ params: { slug: c.slug.en }, props: { c } }));
+---
+<V dil="en" c={Astro.props.c} />
