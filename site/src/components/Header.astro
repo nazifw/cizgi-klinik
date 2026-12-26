@@ -1,0 +1,29 @@
+---
+import Logo from './Logo.astro'; import Buton from './Buton.astro'; import Durak from './Durak.astro';
+import { m, yollar, yol, cizgiler, sure, type Dil } from '../lib/icerik';
+const { dil, aktif, diger } = Astro.props as { dil: Dil; aktif: string; diger: string };
+const t = m[dil];
+const oge = (k: string, ad: string, p: string) => ({ k, ad, p });
+const son = [oge('nasil', t.nasil, yollar.nasil[dil]), oge('iletisim', t.iletisim, yollar.iletisim[dil])];
+---
+<header class="ust">
+  <div class="kap ust-ic">
+    <a class="logo-link" href={yol(yollar.ana[dil])} aria-label={`Çizgi Klinik, ${t.ana}`}><Logo /></a>
+    <button class="hamburger" type="button" aria-expanded="false" aria-controls="menu" aria-label={t.menuAc} data-ac={t.menuAc} data-kapat={t.menuKapat}><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path class="c1" d="M2 5h24"/><path class="c2" d="M2 14h24"/><path class="c3" d="M2 23h24"/></svg></button>
+    <div class="menu" id="menu">
+      <nav aria-label={t.menu}>
+        <ul class="menu-liste">
+          <li><a href={yol(yollar.ana[dil])} aria-current={aktif === 'ana' ? 'page' : undefined}><Durak />{t.ana}</a></li>
+          <li class="acilir"><button type="button" aria-expanded="false" aria-controls="cizgi-paneli" class:list={{ secili: aktif.startsWith('cizgi') }}><Durak />{t.cizgiler}<svg class="ok" width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M2 2l5 5 5-5"/></svg></button>
+            <ul class="panel" id="cizgi-paneli">{cizgiler.map((c) => <li><a href={yol(yollar.cizgi(c)[dil])} style={`--renk:var(--${c.renk})`} aria-current={aktif === `cizgi-${c.id}` ? 'page' : undefined}><Durak />{c.ad[dil]}<span class="sure">{sure(c)} {t.dk}</span></a></li>)}</ul></li>
+          {son.map((o) => <li><a href={yol(o.p)} aria-current={aktif === o.k ? 'page' : undefined}><Durak />{o.ad}</a></li>)}
+        </ul>
+      </nav>
+      <div class="dil" role="group" aria-label={t.dil}>
+        {(['tr', 'en'] as Dil[]).map((l) => l === dil ? <span class="dil-oge" aria-current="true"><span class="kisa">{l.toUpperCase()}</span><span class="uzun">{l === 'tr' ? 'Türkçe' : 'English'}</span></span> : <a class="dil-oge" href={yol(diger)} lang={l} hreflang={l} aria-label={l === 'tr' ? 'TR, Türkçe' : 'EN, English'}><span class="kisa">{l.toUpperCase()}</span><span class="uzun">{l === 'tr' ? 'Türkçe' : 'English'}</span></a>)}
+      </div>
+      <p class="menu-saat">{t.saatlerimiz.map((s) => <span>{s}</span>)}</p>
+      <Buton href={yol(yollar.iletisim[dil])} class="menu-btn">{t.randevu}</Buton>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,33 @@
+---
+import '../styles/tokens.css'; import '../styles/global.css';
+import Header from './Header.astro'; import Footer from './Footer.astro';
+import { m, yol, yollar, cizgiler, type Dil } from '../lib/icerik';
+interface Props { dil: Dil; baslik: string; aciklama: string; yollari: Record<Dil, string>; aktif: string; noindex?: boolean }
+const { dil, baslik, aciklama, yollari, aktif, noindex } = Astro.props;
+const tam = (p: string) => new URL(yol(p), Astro.site).href;
+const kanonik = tam(yollari[dil]); const diger = yollari[dil === 'tr' ? 'en' : 'tr'];
+const klinik = { '@type': 'MedicalClinic', '@id': tam('/') + '#klinik', name: 'Çizgi Klinik', url: tam('/'), description: m[dil].not, openingHours: ['Mo-Fr 08:00-19:00', 'Sa 09:00-14:00'], availableService: cizgiler.map((c) => ({ '@type': 'MedicalProcedure', name: c.ad[dil], url: tam(yollar.cizgi(c)[dil]) })) };
+const sayfa = { '@type': 'WebPage', '@id': kanonik, url: kanonik, name: baslik, description: aciklama, inLanguage: dil, about: { '@id': klinik['@id'] }, isPartOf: { '@type': 'WebSite', name: 'Çizgi Klinik', url: tam('/') } };
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [klinik, sayfa] }).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang={dil}>
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{baslik}</title><meta name="description" content={aciklama} />
+    {noindex ? <meta name="robots" content="noindex" /> : <><link rel="canonical" href={kanonik} /><link rel="alternate" hreflang="tr" href={tam(yollari.tr)} /><link rel="alternate" hreflang="en" href={tam(yollari.en)} /><link rel="alternate" hreflang="x-default" href={tam(yollari.tr)} /></>}
+    <meta property="og:type" content="website" /><meta property="og:site_name" content="Çizgi Klinik" /><meta property="og:title" content={baslik} /><meta property="og:description" content={aciklama} /><meta property="og:url" content={kanonik} /><meta property="og:locale" content={dil === 'tr' ? 'tr_TR' : 'en_US'} />
+    <meta property="og:image" content={tam('/og.jpg')} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content={m.tr.h1.join(' ')} /><meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#FFC61A" /><link rel="icon" href={yol('/favicon.svg')} type="image/svg+xml" />
+    {['overpass-800', 'atkinsonhyperlegiblenext-400'].map((f) => <link rel="preload" as="font" type="font/woff2" crossorigin href={yol(`/fonts/${f}.woff2`)} />)}
+    <style is:inline define:vars={{}} set:html={[['Overpass', 700, 'overpass-700'], ['Overpass', 800, 'overpass-800'], ['Atkinson Hyperlegible Next', 400, 'atkinsonhyperlegiblenext-400'], ['Atkinson Hyperlegible Next', 700, 'atkinsonhyperlegiblenext-700']].map(([a, w, f]) => `@font-face{font-family:'${a}';font-weight:${w};font-display:swap;src:url(${yol(`/fonts/${f}.woff2`)}) format('woff2')}`).join('')}></style>
+    <script type="application/ld+json" is:inline set:html={ld} />
+  </head>
+  <body>
+    <a class="atla" href="#icerik">{m[dil].atla}</a>
+    <Header dil={dil} aktif={aktif} diger={diger} />
+    <main id="icerik" tabindex="-1"><slot /></main>
+    <Footer dil={dil} />
+    <script>import '../lib/menu';</script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+---
+const { href, tur = 'birincil', class: c, ...rest } = Astro.props;
+const E = href ? 'a' : 'button';
+---
+<E class:list={['btn', tur, c]} href={href} {...rest}><slot /></E>

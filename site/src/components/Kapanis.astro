@@ -1,0 +1,6 @@
+---
+import Buton from './Buton.astro'; import Durak from './Durak.astro';
+import { m, yollar, yol, type Dil } from '../lib/icerik';
+const { dil } = Astro.props as { dil: Dil }; const t = m[dil];
+---
+<section class="kapanis" aria-labelledby="kapanis-b"><span class="kapanis-cizgi" aria-hidden="true"><Durak /></span><div class="kap"><h2 id="kapanis-b">{t.kapanis}</h2><Buton href={yol(yollar.iletisim[dil])}>{t.randevu}</Buton></div></section>
