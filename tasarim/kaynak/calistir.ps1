@@ -1,5 +1,5 @@
 # Kullanim: calistir.ps1 -Kod "bilesenleriUret()" ; motor + verilen dosyalar + kod tek seferde Photoshop'ta calisir
-param([string[]]$Dosya = @('olculer.jsx', 'motor.jsx', 'bilesenler.jsx', 'web.jsx', 'icsayfa.jsx', 'mobil.jsx'), [string]$Kod = '')
+param([string[]]$Dosya = @('olculer.jsx', 'motor.jsx', 'bilesenler.jsx', 'web.jsx', 'icsayfa.jsx', 'mobil.jsx', 'rehber.jsx'), [string]$Kod = '')
 $kok = $PSScriptRoot -replace '\\', '/'
 New-Item -ItemType Directory -Force "$PSScriptRoot\bilesen" | Out-Null
 $js = "var KOK='$kok';`n"
