@@ -3,21 +3,21 @@ import Layout from '../components/Layout.astro'; import Buton from '../component
 import koridor from '../assets/koridor.jpg'; import tansiyon from '../assets/tansiyon.jpg';
 import { m, yol, yollar, cizgiler, sure, saatler, saatYaz, bitis, type Dil } from '../lib/icerik';
 const { dil } = Astro.props as { dil: Dil }; const t = m[dil];
-const ck = cizgiler[1]; let top = 0;
-const zaman = ck.duraklar[dil].map((d) => { const s = `00.${String(top).padStart(2, '0')}`; top += d.dk; return { ...d, s: saatYaz(s, dil) }; });
+const ck = cizgiler[1]!; let top = 0;
+const zaman = ck.duraklar[dil].map((d) => { const s = `00.${String(top).padStart(2, '0')}`; top += d.dk; return { ...d, kisa: t.ziyaretKisa[d.ad] ?? d.kisa, s: saatYaz(s, dil) }; });
 const meta = dil === 'tr' ? { b: 'Çizgi Klinik | Durak durak planlanan akıllı klinik', a: 'Randevunuzu çizgiden seçin; hangi odada, kaç dakika ve sırada ne olduğunu gelmeden bilin. Check-up, laboratuvar, kalp ve genel muayene.' } : { b: 'Çizgi Klinik | A smart clinic, planned stop by stop', a: 'Pick your time on the line and know the room, the minutes and what comes next before you arrive. Check-ups, laboratory, heart and general visits.' };
 const veri = cizgiler.map((c) => ({ id: c.id, ad: c.ad[dil], dk: sure(c), n: c.duraklar.tr.length }));
 ---
 <Layout dil={dil} baslik={meta.b} aciklama={meta.a} yollari={yollar.ana} aktif="ana">
   <section class="hero" aria-labelledby="h1">
-    <div class="kap hero-ust"><h1 id="h1">{t.h1[0]}<br />{t.h1[1]}</h1><p class="buyuk">{t.hero}</p></div>
+    <div class="kap hero-ust"><h1 id="h1">{t.h1[0]}<br />{t.h1[1]}</h1><p class="buyuk mobil">{t.heroKisa}</p><p class="buyuk genis">{t.hero}</p></div>
     <form class="secici" action={yol(yollar.iletisim[dil])} method="get" data-veri={JSON.stringify(veri)} data-dil={dil} data-durak={t.durak} data-yaklasik={t.yaklasik} data-dakika={t.dakika} data-bugun={t.bugun} data-bitis={t.bitis}>
       <fieldset class="kap sekmeler"><legend class="gizli">{t.hizmetSec}</legend>
         <div class="sekme-sira">{cizgiler.map((c) => <label class:list={['sekme', c.id]}><input type="radio" name="cizgi" value={c.id} checked={c.id === 'checkup'} /><span>{c.ad[dil]}</span></label>)}</div><p class="ornek">{t.ornek}</p></fieldset>
       <fieldset class="saat-cizgisi"><legend class="gizli">{t.saatSec}</legend><div class="kap saatler">
         {saatler.map((s, i) => <label class:list={['saat', { ek: i === 0 || i === 3 }]}><input type="radio" name="saat" value={s} checked={s === '14.20'} /><span class="saat-yazi">{saatYaz(s, dil)}</span><Durak /><span class="bitis" data-saat={s}>{t.bitis} {bitis(s, 70, dil)}</span></label>)}
       </div></fieldset>
-      <div class="kap ozet-dis"><div class="ozet"><output class="ozet-yazi"><strong>{ck.ad[dil]}, {t.bugun} {saatYaz('14.20', dil)}</strong><span>5 {t.durak}, {t.yaklasik} 70 {t.dakika}</span></output><Buton type="submit">{t.randevu}</Buton></div></div>
+      <div class="kap ozet-dis"><div class="ozet"><output class="ozet-yazi"><strong>{ck.ad[dil]}, {t.bugun} {saatYaz('14.20', dil)}</strong><span><span class="ozet-sure">5 {t.durak}, {t.yaklasik} 70 {t.dakika}</span><span class="mobil"> ({t.ornekKisa})</span></span></output><Buton type="submit">{t.randevu}</Buton></div></div>
     </form>
   </section>
 
@@ -46,7 +46,7 @@ const veri = cizgiler.map((c) => ({ id: c.id, ad: c.ad[dil], dk: sure(c), n: c.d
   function guncelle() {
     const d = new FormData(f); const c = veri.find((v: any) => v.id === d.get('cizgi'));
     f.querySelector('.ozet strong')!.textContent = `${c.ad}, ${s.bugun} ${yaz(d.get('saat') as string)}`;
-    f.querySelector('.ozet-yazi > span')!.textContent = `${c.n} ${s.durak}, ${s.yaklasik} ${c.dk} ${s.dakika}`;
+    f.querySelector('.ozet-sure')!.textContent = `${c.n} ${s.durak}, ${s.yaklasik} ${c.dk} ${s.dakika}`;
     f.querySelectorAll<HTMLElement>('.bitis').forEach((e) => (e.textContent = `${s.bitis} ${son(e.dataset.saat!, c.dk)}`));
   }
   f.addEventListener('change', guncelle); addEventListener('pageshow', guncelle);

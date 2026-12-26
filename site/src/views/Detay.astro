@@ -10,7 +10,7 @@ const git = yol(yollar.iletisim[dil]) + `?cizgi=${c.id}`;
     <section class="detay-hero" aria-labelledby="h1"><div class="kap detay-ust"><h1 id="h1">{c.ad[dil]}</h1><div><p class="buyuk">{c.giris[dil]}</p><Buton href={git} class="masa">{t.randevu}</Buton></div></div>
       <div class="yatay masa" aria-hidden="true"><ol class="kap">{ds.map((d) => <li><Durak /><strong>{d.ad}</strong><span>{d.dk} {t.dk}</span></li>)}</ol></div></section>
     <section class="duraklar" aria-labelledby="durak-b"><div class="kap"><h2 id="durak-b">{t.durakBaslik}</h2>
-      <ol>{ds.map((d) => <li><Durak /><span class="d-sure">{d.dk} {t.dk}</span><h3>{d.ad}</h3><p>{d.uzun}</p><span class="d-oda">{d.oda}</span></li>)}</ol></div></section>
+      <ol>{ds.map((d) => <li><Durak /><span class="d-sure">{d.dk} {t.dk}</span><h3>{d.ad}</h3><p class="mobil">{d.kisa}</p><p class="genis">{d.uzun}</p><span class="d-oda">{d.oda}</span></li>)}</ol></div></section>
     <div class="alt-cubuk"><Buton href={git}>{t.randevu}</Buton></div>
   </div>
   <section class="hazirlik" aria-labelledby="once-b"><Gorsel src={tup} alt={t.tupAlt} sizes="(min-width: 1024px) 44vw, 100vw" class="hazirlik-foto" />
