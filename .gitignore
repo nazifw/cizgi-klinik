@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.impeccable/
+# Teslim klasoru kisisel bilgi icerir, repoya girmez
+tasarim/2026*/
+tasarim/kaynak/onizleme*
+tasarim/kaynak/rapor.txt
+tasarim/kaynak/bilesen/
