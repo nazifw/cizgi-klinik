@@ -70,7 +70,7 @@ function metin(ad, str, x, y, px, font, hex, o) {
   str = str.replace(/\n/g, "\r"); t.contents = str; t.font = font; t.size = new UnitValue(px, "px"); t.color = solid(hex);
   t.antiAliasMethod = AntiAlias.SHARP; t.useAutoLeading = false; t.leading = new UnitValue(o.l || Math.round(px * 1.5), "px");
   if (o.t) t.tracking = o.t;
-  t.justification = o.a == "orta" ? Justification.CENTER : o.a == "sag" ? Justification.RIGHT : Justification.LEFT;
+  t.justification = o.a == "orta" ? Justification.CENTER : (o.a == "sag" ? Justification.RIGHT : Justification.LEFT);
   t.position = [new UnitValue(OX + x, "px"), new UnitValue(OY + y, "px")];
   // Hizalamayi olculen sinirlara gore kesinlestir
   if (o.a == "orta" || o.a == "sag") { var b = l.bounds, x0 = b[0].as("px"), x1 = b[2].as("px"); l.translate(OX + x - (o.a == "orta" ? (x0 + x1) / 2 : x1), 0); }

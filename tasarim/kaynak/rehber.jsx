@@ -1,7 +1,7 @@
 function rBaslik(no, ad, y) { metin("Bolum_" + no, ad, K(1), y, 34, F.h, RENK.murekkep, { l: 40, t: -10 }); kutu("Bolum_Cizgi_" + no, 0, y - 18, 72, 12, RENK.sari); halka("Bolum_Durak_" + no, 78, y - 12, 30, RENK.beyaz, RENK.murekkep, 7); }
 function not(ad, t, x, y, o) { return metin(ad, t, x, y, 16, F.b, RENK.metin2, o || { l: 25 }); }
 function rehberRenkYazi() {
-  grup("Ust", function () { kutu("Ust_Zemin", 0, 0, 1440, 200, RENK.sari); bil("Logo_Koyu", K(1), 40, "SO_Logo"); metin("Ust_Baslik", "Stil rehberi", K(1) - 2, 154, 64, F.h, RENK.murekkep, { t: -20 }); });
+  grup("Ust", function () { kutu("Ust_Zemin", 0, 0, 1440, 200, RENK.zemin); kutu("Ust_Cizgi", 0, 188, 1440, 12, RENK.sari); bil("Logo_Koyu", K(1), 40, "SO_Logo"); metin("Ust_Baslik", "Stil rehberi", K(1) - 2, 154, 64, F.h, RENK.murekkep, { t: -20 }); });
   grup("Renkler", function () {
     rBaslik(1, "Renkler", 290);
     var r = [["Sarı (ana)", "sari"], ["Mürekkep (ana)", "murekkep"], ["Mavi (ikincil)", "mavi"], ["Kırmızı (ikincil)", "kirmizi"], ["Yeşil (ikincil)", "yesil"], ["Beyaz (nötr)", "beyaz"], ["Zemin (nötr)", "zemin"], ["Çizgi gri (nötr)", "cizgi"], ["İkinci metin (nötr)", "metin2"], ["Pasif (nötr)", "pasif"]];
