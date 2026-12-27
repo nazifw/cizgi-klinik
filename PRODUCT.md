@@ -16,7 +16,7 @@ Delegated: Astro (statik cikti), saf CSS degiskenleri, az miktarda vanilla JS. N
 - Varsayim: Ebeveyninin randevusunu yoneten yetiskin cocuklar.
 
 ## Product Purpose
-Kurgusal bir akilli klinigin tanitim ve randevu yonlendirme sitesi. Basari: ziyaretci ilk ekranda ziyaretin nasil ilerledigini anlar ve randevu istegi birakir.
+Kurgusal bir akilli goz kliniginin (27.12.2026 kullanici karari) tanitim ve randevu yonlendirme sitesi. Basari: ziyaretci ilk ekranda ziyaretin nasil ilerledigini anlar ve randevu istegi birakir.
 
 ## Positioning
 Varsayim: Her ziyaret, gelmeden once durak durak ve sureleriyle bellidir; hasta sirada nerede oldugunu telefonundan gorur.
@@ -26,7 +26,8 @@ Universite final odevi. Ayni tasarim iki derste kullanilir: Grafik Animasyon 1 (
 
 ## Capabilities and Constraints
 - Masaustu 1440 px, 12 kolon; mobil 390x844 px.
-- Ana sayfa, 2 ic sayfa, iletisim, 404; tamami TR ve EN.
+- Ana sayfa, 4 hizmet sayfasi, nasil isler, online on muayene, iletisim, 404; tamami TR ve EN.
+- Online on muayene simulasyonu: 5 durak, tani koymaz, yanit saklamaz. Belirti bildirilirse hekime yonlendirir.
 - Form gercek gonderim yapmaz; bunu kullaniciya acikca soyler.
 - PSD dosya ve katman adlarinda Turkce karakter kullanilmaz.
 

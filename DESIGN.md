@@ -4,7 +4,7 @@ Fikir: hastane zeminindeki renkli yönlendirme çizgileri. Randevu saatleri ve z
 
 ## Renkler
 - Sarı `#FFC61A` (ana), mürekkep `#17201C` (metin, buton), beyaz `#FFFFFF`, zemin `#EEF2EF`
-- Hizmet renkleri: genel muayene sarı, check-up yeşil `#0B7348`, laboratuvar mavi `#1747C9`, kalp kırmızı `#C2331B`
+- Hizmet renkleri: çocuk göz sarı, göz muayenesi yeşil `#0B7348`, kontakt lens mavi `#1747C9`, lazer ön muayene kırmızı `#C2331B`
 - Nötrler: çizgi `#CBD4CE`, ikincil metin `#4A5851`, pasif `#DDE3DF` ve `#6B7771`
 
 ## Tipografi
@@ -18,5 +18,6 @@ Fikir: hastane zeminindeki renkli yönlendirme çizgileri. Randevu saatleri ve z
 ## Kurallar
 - Çizgi her zaman ekran kenarından başlar ve durakta biter; süs olarak kullanılmaz.
 - Masaüstünde yatay, mobilde dikey ilerler.
-- Hizmet rengi yalnızca o hizmetin çizgisinde ve sayfasında kullanılır.
+- Hizmet rengi, çizgilerde yalnızca o hizmeti gösterir. Mavi ayrıca bilgi bölümlerinde, kırmızı hata ve acil uyarılarında kullanılır.
+- Online ön muayenede her adım bir duraktır; sonuç metinleri tanı dili kullanmaz.
 - `prefers-reduced-motion` açıkken çizim animasyonları çalışmaz.

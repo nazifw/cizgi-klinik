@@ -1,6 +1,6 @@
 ---
 import Layout from '../components/Layout.astro'; import Buton from '../components/Buton.astro'; import Durak from '../components/Durak.astro'; import Kapanis from '../components/Kapanis.astro'; import Gorsel from '../components/Gorsel.astro';
-import tup from '../assets/tup.jpg';
+import gozluk from '../assets/gozluk.jpg';
 import { m, yol, yollar, sure, type Dil, type Cizgi } from '../lib/icerik';
 const { dil, c } = Astro.props as { dil: Dil; c: Cizgi }; const t = m[dil]; const ds = c.duraklar[dil];
 const git = yol(yollar.iletisim[dil]) + `?cizgi=${c.id}`;
@@ -13,7 +13,7 @@ const git = yol(yollar.iletisim[dil]) + `?cizgi=${c.id}`;
       <ol>{ds.map((d) => <li><Durak /><span class="d-sure">{d.dk} {t.dk}</span><h3>{d.ad}</h3><p class="mobil">{d.kisa}</p><p class="genis">{d.uzun}</p><span class="d-oda">{d.oda}</span></li>)}</ol></div></section>
     <div class="alt-cubuk"><Buton href={git}>{t.randevu}</Buton></div>
   </div>
-  <section class="hazirlik" aria-labelledby="once-b"><Gorsel src={tup} alt={t.tupAlt} sizes="(min-width: 1024px) 44vw, 100vw" class="hazirlik-foto" />
+  <section class="hazirlik" aria-labelledby="once-b"><Gorsel src={gozluk} alt={t.gozlukAlt} sizes="(min-width: 1024px) 44vw, 100vw" class="hazirlik-foto" />
     <div class="hazirlik-metin"><h2 id="once-b">{t.once}</h2><ul style={`--renk:var(--${c.renk === 'sari' ? 'murekkep' : c.renk})`}>{t.onceListe.map(([a, b]) => <li><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6"/><path d="M9 17l5 5 10-11"/></svg><div><h3>{a}</h3><p>{b}</p></div></li>)}</ul></div></section>
   <Kapanis dil={dil} />
 </Layout>

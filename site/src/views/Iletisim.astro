@@ -11,7 +11,7 @@ const alan = [['ad', t.ad, 'text', 'name', ''], ['telefon', t.telefon, 'tel', 't
     <div class="form-alani">
       <form id="form" novalidate data-hata={JSON.stringify(t.hata)}>
         <p class="form-ozet" role="alert" hidden></p>
-        <div class="form-iki"><p class="alan"><label for="cizgi">{t.hizmet}</label><select id="cizgi" name="cizgi">{cizgiler.map((c) => <option value={c.id} selected={c.id === 'checkup'}>{c.ad[dil]}</option>)}</select></p>
+        <div class="form-iki"><p class="alan"><label for="cizgi">{t.hizmet}</label><select id="cizgi" name="cizgi">{cizgiler.map((c) => <option value={c.id} selected={c.id === 'muayene'}>{c.ad[dil]}</option>)}</select></p>
         <p class="alan"><label for="saat">{t.saat}</label><select id="saat" name="saat">{saatler.map((s) => <option value={s} selected={s === '14.20'}>{saatYaz(s, dil)}</option>)}</select></p></div>
         {alan.map(([id, ad, type, ac, ph]) => <p class="alan"><label for={id}>{ad}</label><input id={id} name={id} type={type} autocomplete={ac} placeholder={ph || undefined} required aria-describedby={`${id}-h`} /><span class="hata" id={`${id}-h`}></span></p>)}
         <p class="alan"><label for="mesaj">{t.mesaj} <span>{t.istege}</span></label><textarea id="mesaj" name="mesaj" rows="4"></textarea></p>
