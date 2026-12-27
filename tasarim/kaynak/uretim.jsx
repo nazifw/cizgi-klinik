@@ -16,3 +16,5 @@ function mobilUret() {
   kaydetPSD(TES + MB + "mobil.psd"); for (var i = 0; i < 3; i++) kaydetJPG(TES + MB + "mobil-ekran" + (i + 1) + ".jpg", [i * 490, 0, 390, 844]); kapat();
 }
 function rehberUret() { yeniBelge("rehber", 1440, 2380, true); rehberRenkYazi(); rehberBilesen(); kaydetPSD(TES + "03-Stil_Rehberi/stil_rehberi.psd"); kaydetJPG(TES + "03-Stil_Rehberi/stil_rehberi.jpg"); kapat(); }
+// Tek artboard'u yeniden cizer; ardindan webKaydet() ile layer comp'lar yenilenir
+function webYenile(ad, x, h, fn) { if (!app.documents.length) { D = app.open(new File(TES + W4 + "web.psd")); D.info.instructions = IMZA; D.layerComps.removeAll(); } devam("web"); D.layerSets.getByName(ad).remove(); artboard(ad, x, 0, 1440, h, fn); }
