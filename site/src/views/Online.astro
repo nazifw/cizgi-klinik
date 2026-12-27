@@ -1,0 +1,32 @@
+---
+import Layout from '../components/Layout.astro'; import Buton from '../components/Buton.astro'; import Durak from '../components/Durak.astro'; import Kapanis from '../components/Kapanis.astro';
+import { yol, yollar, type Dil } from '../lib/icerik'; import { o, E_YOLU } from '../lib/online';
+const { dil } = Astro.props as { dil: Dil }; const t = o[dil];
+const metin = JSON.stringify({ sag: t.sag, sol: t.sol, kapatSol: t.kapatSol, kapatSag: t.kapatSag, levha: t.levha, duz: t.duz, bozuk: t.bozuk, sonuc: t.sonuc, sonucMetin: t.sonucMetin, satir: t.satir(-1, -2), levhaSon: t.levhaSon(-1, -2) });
+const izgara = Array.from({ length: 21 }, (_, i) => `M${i * 5} 0V100M0 ${i * 5}H100`).join('');
+---
+<Layout dil={dil} baslik={t.baslik} aciklama={t.aciklama} yollari={yollar.online} aktif="online">
+  <section class="online-hero" aria-labelledby="h1">
+    <div class="kap iki"><h1 id="h1">{t.h1[0]}<br />{t.h1[1]}</h1><p class="buyuk">{t.giris}</p></div>
+    <ol class="ilerleme kap">{t.duraklar.map((d, i) => <li aria-current={i === 0 ? 'step' : undefined}><Durak /><span>{d}</span></li>)}</ol>
+  </section>
+  <section class="sim" data-metin={metin}>
+    <noscript><p class="kap sim-js">{t.js}</p></noscript>
+    <div class="kap sim-ic" hidden>
+      <div class="asama" data-asama="0"><div class="sahne"><div class="kart"><span>{t.kart}</span></div></div>
+        <div class="soru"><h2 tabindex="-1">{t.hazir}</h2><p>{t.hazirMetin}</p><label class="ayar"><span>{t.kartAyar}</span><input type="range" class="kart-ayar" min="240" max="560" value="324" /></label><ul>{t.maddeler.map((x) => <li>{x}</li>)}</ul><Buton type="button" data-basla>{t.basla}</Buton></div></div>
+      <div class="asama" data-asama="1" hidden><div class="sahne"><svg class="harf" viewBox="0 0 5 5" role="img" aria-label={t.eAlt}><path d={E_YOLU} /></svg></div>
+        <div class="soru"><p class="sayac" aria-live="polite"></p><h2 tabindex="-1">{t.harf}</h2><p class="yonerge" aria-live="polite"></p><div class="yonler">{[3, 2, 0, 1].map((y) => <button type="button" class={`yon y${y}`} data-yon={y}><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" style={`rotate:${y * 90}deg`}><path d="M4 14h20M15 5l9 9-9 9" /></svg>{t.yon[y]}</button>)}</div><p class="ipucu">{t.harfMetin}</p><Buton tur="ikincil" type="button" data-yon="-1">{t.secemedim}</Buton></div></div>
+      <div class="asama" data-asama="2" hidden><div class="sahne"><canvas class="levha" width="880" height="880" role="img" aria-label={t.renkAlt}></canvas></div>
+        <div class="soru"><p class="sayac" aria-live="polite"></p><h2 tabindex="-1">{t.renk}</h2><p>{t.renkMetin}</p><div class="sayilar"></div><Buton tur="ikincil" type="button" data-sayi="yok">{t.sayiYok}</Buton></div></div>
+      <div class="asama" data-asama="3" hidden><div class="sahne"><svg class="amsler" viewBox="-1 -1 102 102" role="img" aria-label={t.cizgiAlt}><path d={izgara} /><circle cx="50" cy="50" r="1.8" /></svg></div>
+        <div class="soru"><p class="sayac" aria-live="polite"></p><h2 tabindex="-1">{t.cizgi}</h2><p class="yonerge" aria-live="polite"></p><p>{t.cizgiMetin}</p><div class="cevaplar"><Buton tur="ikincil" type="button" data-cizgi="1">{t.duz}</Buton><Buton tur="ikincil" type="button" data-cizgi="0">{t.bozuk}</Buton></div></div></div>
+      <div class="asama son" data-asama="4" hidden>
+        <div class="soru"><h2 tabindex="-1">{t.ozet}</h2><h3 class="sonuc"></h3><p class="sonuc-metin buyuk"></p><div class="cevaplar"><Buton href={yol(yollar.iletisim[dil]) + '?cizgi=muayene'}>{t.randevu}</Buton><Buton tur="ikincil" type="button" data-bastan>{t.bastan}</Buton></div><p class="ipucu">{t.not}</p></div>
+        <dl class="dokum">{t.duraklar.slice(1, 4).map((d, i) => <div><dt><Durak />{d}</dt><dd data-dokum={i}></dd></div>)}</dl></div>
+    </div>
+    <p class="kap sim-acil">{t.acil}</p>
+  </section>
+  <Kapanis dil={dil} />
+</Layout>
+<script>import '../lib/sim';</script>

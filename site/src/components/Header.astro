@@ -4,7 +4,7 @@ import { m, yollar, yol, cizgiler, sure, type Dil } from '../lib/icerik';
 const { dil, aktif, diger } = Astro.props as { dil: Dil; aktif: string; diger: string };
 const t = m[dil];
 const oge = (k: string, ad: string, p: string) => ({ k, ad, p });
-const son = [oge('nasil', t.nasil, yollar.nasil[dil]), oge('iletisim', t.iletisim, yollar.iletisim[dil])];
+const son = [oge('online', t.online, yollar.online[dil]), oge('nasil', t.nasil, yollar.nasil[dil]), oge('iletisim', t.iletisim, yollar.iletisim[dil])];
 ---
 <header class="ust">
   <div class="kap ust-ic">
