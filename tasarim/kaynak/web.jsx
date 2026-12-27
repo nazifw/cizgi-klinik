@@ -4,23 +4,24 @@ function KG(n) { return n * 102 - 24; }                 // n kolon genisligi
 function bil(ad, x, y, isim) { return yerlestir(isim || ad, KOK + "/bilesen/" + ad + ".psd", x, y); }
 
 var CIZGILER = [
-  { ad: "Genel muayene", renk: "sari", dk: 25, m: "Şikayetinizi dinleyen, gerekirse sizi doğru çizgiye aktaran ilk görüşme." },
-  { ad: "Check-up", renk: "yesil", dk: 70, m: "Ölçüm, kan alma ve hekim görüşmesi tek ziyarette, sırayla." },
-  { ad: "Laboratuvar", renk: "mavi", dk: 15, m: "Hekim isteminizle gelin, numunenizi verin, sonucu telefonunuzda açın." },
-  { ad: "Kalp", renk: "kirmizi", dk: 45, m: "Tansiyon, EKG ve kardiyoloji görüşmesi aynı koridorda." }
+  { ad: "Çocuk göz", renk: "sari", dk: 30, m: "Harf bilmeyen çocuklar için resimli ölçüm ve hekim muayenesi." },
+  { ad: "Göz muayenesi", renk: "yesil", dk: 60, m: "Ölçüm, damla ve hekim muayenesi tek ziyarette, sırayla." },
+  { ad: "Kontakt lens", renk: "mavi", dk: 20, m: "Gözünüze uyan lensi deneyin, takıp çıkarmayı görevliyle öğrenin." },
+  { ad: "Lazer ön muayene", renk: "kirmizi", dk: 45, m: "Kornea ölçümü ve hekim görüşmesi. Karar vermeden önceki çizgi." }
 ];
 
+// Goz tablosu E harfi: 5x5 birim. yon: 0 sag, 1 asagi, 2 sol, 3 yukari
+function harfE(ad, x, y, b, yon) {
+  grup(ad, function () { var u = b / 5, p = [[0, 0, 1, 5], [1, 0, 4, 1], [1, 2, 4, 1], [1, 4, 4, 1]], n = ["Govde", "Kol_1", "Kol_2", "Kol_3"]; for (var i = 0; i < 4; i++) { var q = p[i]; for (var k = 0; k < yon; k++) q = [5 - q[1] - q[3], q[0], q[3], q[2]]; kutu(n[i], x + q[0] * u, y + q[1] * u, q[2] * u, q[3] * u, RENK.murekkep); } });
+}
 function ustMenu(aktif) {
   return grup("Header", function () {
     kutu("Header_Zemin", 0, 0, 1440, 88, RENK.beyaz);
     bil("Logo_Koyu", K(1), 30, "SO_Logo");
-    var m = ["Ana sayfa", "Çizgiler", "Nasıl işler", "İletişim"], x = 560;
-    for (var i = 0; i < 4; i++) {
-      var l = metin("Menu_" + (i + 1), m[i], x, 50, 17, i == aktif ? F.bb : F.b, RENK.murekkep), w = genislik(l);
-      if (i == aktif) kutu("Menu_Aktif_Cizgi", x, 82, w, 6, RENK.sari);
-      x += w + 36;
-    }
-    metin("Dil_TR", "TR", 1064, 50, 17, F.bb, RENK.murekkep); metin("Dil_EN", "EN", 1102, 50, 17, F.b, RENK.metin2);
+    var m = ["Ana sayfa", "Çizgiler", "Online muayene", "Nasıl işler", "İletişim"], x = [456, 570, 684, 841, 951], w = [78, 78, 121, 74, 57];
+    for (var i = 0; i < 5; i++) { var l = metin("Menu_" + (i + 1), m[i], x[i], 50, 17, i == aktif ? F.bb : F.b, RENK.murekkep); if (i == aktif) kutu("Menu_Aktif_Cizgi", x[i], 82, Math.max(w[i], genislik(l) + 2), 6, RENK.sari); }
+    cubuk("Menu_Ok_1", 636, 42, 641, 47, 3, RENK.murekkep); cubuk("Menu_Ok_2", 641, 47, 646, 42, 3, RENK.murekkep);
+    metin("Dil_TR", "TR", 1060, 50, 17, F.bb, RENK.murekkep); metin("Dil_EN", "EN", 1103, 50, 17, F.b, RENK.metin2);
     bil("Btn_Birincil_Normal", 1164, 18, "SO_Btn_Randevu");
   });
 }
@@ -28,7 +29,7 @@ function altBilgi(y) {
   grup("Footer", function () {
     kutu("Footer_Zemin", 0, y, 1440, 300, RENK.murekkep); bil("Logo_Acik", K(1), y + 56, "SO_Logo_Acik");
     metin("Footer_Not", "Çizgi Klinik kurgusal bir öğrenci projesidir.\nGerçek bir sağlık kuruluşu değildir.", K(1), y + 136, 16, F.b, RENK.cizgi, { l: 25 });
-    var s1 = [["Sayfalar", "Ana sayfa\nNasıl işler\nİletişim"], ["Çizgiler", "Genel muayene\nCheck-up\nLaboratuvar\nKalp"], ["Klinik", "Hafta içi 08.00-19.00\nCumartesi 09.00-14.00\nÖrnek Mah. Çizgi Sok. 1"]];
+    var s1 = [["Sayfalar", "Ana sayfa\nOnline muayene\nNasıl işler\nİletişim"], ["Çizgiler", "Çocuk göz\nGöz muayenesi\nKontakt lens\nLazer ön muayene"], ["Klinik", "Hafta içi 08.00-19.00\nCumartesi 09.00-14.00\nÖrnek Mah. Çizgi Sok. 1"]];
     for (var i = 0; i < 3; i++) { var x = K(6 + i * 2 + (i == 2 ? 1 : 0)); metin("Footer_Baslik_" + (i + 1), s1[i][0], x, y + 76, 17, F.bb, RENK.beyaz); metin("Footer_Liste_" + (i + 1), s1[i][1], x, y + 112, 16, F.b, RENK.cizgi, { l: 32 }); }
   });
 }
@@ -45,9 +46,9 @@ function anaSayfa() {
   grup("Hero", function () {
     kutu("Hero_Zemin", 0, 88, 1440, 672, RENK.sari);
     metin("Hero_Baslik", "Çizgiyi takip edin,\nsıranızı bilin.", K(1) - 4, 226, 100, F.h, RENK.murekkep, { l: 100, t: -25 });
-    paragraf("Hero_Metin", "Ziyaretiniz siz gelmeden bellidir: hangi oda, kaç dakika, sırada ne var. Saatinizi çizgiden seçin.", K(9) + 24, 252, 20, F.b, RENK.murekkep, 360, 30);
+    paragraf("Hero_Metin", "Göz muayeneniz siz gelmeden bellidir: hangi oda, kaç dakika, sırada ne var. Saatinizi çizgiden seçin.", K(9) + 24, 252, 20, F.b, RENK.murekkep, 360, 30);
     grup("Hizmet_Secimi", function () {
-      var x = K(1), a = ["Genel muayene", "Check-up", "Laboratuvar", "Kalp"], w = [168, 124, 148, 88];
+      var x = K(1), a = ["Çocuk göz", "Göz muayenesi", "Kontakt lens", "Lazer ön muayene"], w = [134, 172, 152, 196];
       for (var i = 0; i < 4; i++) { var sec = i == 1; kutu("Sekme_" + (i + 1), x, 404, w[i], 48, sec ? RENK.murekkep : RENK.sari, { r: 6, cizgi: RENK.murekkep, kalin: 2 }); metin("Sekme_Yazi_" + (i + 1), a[i], x + w[i] / 2, 434, 17, F.bs, sec ? RENK.beyaz : RENK.murekkep, { a: "orta" }); x += w[i] + 12; }
       metin("Ornek_Notu", "Bugün, örnek takvim", K(12) + 78, 434, 17, F.b, RENK.murekkep, { a: "sag" });
     });
@@ -62,8 +63,8 @@ function anaSayfa() {
         halka("Durak_" + (i + 1), cx, 572, sec ? 60 : 36, sec ? RENK.murekkep : RENK.beyaz, sec ? RENK.beyaz : RENK.murekkep, sec ? 10 : 8);
       }
       kutu("Ozet_Zemin", K(1), 640, KG(12), 84, RENK.beyaz, { r: 8 });
-      metin("Ozet_Yazi", "Check-up, bugün " + saat[n], K(1) + 28, 690, 22, F.bb, RENK.murekkep);
-      metin("Ozet_Sure", "5 durak, yaklaşık 70 dakika", K(6), 690, 18, F.b, RENK.murekkep);
+      metin("Ozet_Yazi", "Göz muayenesi, bugün " + saat[n], K(1) + 28, 690, 22, F.bb, RENK.murekkep);
+      metin("Ozet_Sure", "5 durak, yaklaşık 60 dakika", K(6), 690, 18, F.b, RENK.murekkep);
     });
   }
   var c = {}; c.s1 = secim("Durum_Saat_14_20", 4); c.s2 = secim("Durum_Saat_10_40", 1);
@@ -72,8 +73,8 @@ function anaSayfa() {
   grup("Ziyaret", function () {
     kutu("Ziyaret_Zemin", 0, 760, 1440, 800, RENK.beyaz);
     foto("Foto_Koridor", KOK + "/gorsel/koridor.jpg", 0, 760, K(7) - 24, 800, .62, .5);
-    metin("Ziyaret_Baslik", "Bir check-up,\nbeş durak.", K(7) + 24, 878, 56, F.h, RENK.murekkep, { l: 60, t: -20 });
-    var d = [["00.00", "Karşılama", "Kodunuzu okutun, çizginiz açılsın."], ["00.05", "Ölçümler", "Boy, kilo, tansiyon ve nabız."], ["00.15", "Kan alma", "Tek numune, tek oda."], ["00.25", "Hekim görüşmesi", "Otuz dakika, acele etmeden."], ["00.55", "Planınız", "Sonraki adımlar yazılı olarak telefonunuzda."]];
+    metin("Ziyaret_Baslik", "Bir göz muayenesi,\nbeş durak.", K(7) + 24, 878, 56, F.h, RENK.murekkep, { l: 60, t: -20 });
+    var d = [["00.00", "Karşılama", "Kodunuzu okutun, çizginiz açılsın."], ["00.05", "Ölçümler", "Göz numarası ve göz tansiyonu."], ["00.15", "Damla ve bekleme", "Göz bebeğiniz büyürken dinlenin."], ["00.35", "Hekim muayenesi", "Göz dibi muayenesi ve sorularınız."], ["00.55", "Planınız", "Sonraki adımlar yazılı olarak telefonunuzda."]];
     kutu("Ziyaret_Cizgi", K(8) + 21, 1030, 12, 412, RENK.yesil);
     for (var i = 0; i < 5; i++) {
       var y = 1030 + i * 103; metin("Ziyaret_Sure_" + (i + 1), d[i][0], K(7) + 24, y + 7, 18, F.hb, RENK.metin2);
@@ -94,19 +95,25 @@ function anaSayfa() {
       });
     }
   });
-  grup("Telefonda", function () {
-    kutu("Telefonda_Zemin", 0, 2360, 1440, 640, RENK.murekkep);
-    foto("Foto_Tansiyon", KOK + "/gorsel/tansiyon.jpg", K(8), 2360, 1440 - K(8), 640, .5, .5);
-    metin("Telefonda_Baslik", "Beklerken\nneyi beklediğinizi bilin.", K(1) - 2, 2490, 56, F.h, RENK.beyaz, { l: 60, t: -20 });
-    paragraf("Telefonda_Metin", "Klinikteyken telefonunuz durağınızı gösterir. Sıra size gelince haber verir, gecikme olursa yeni saati yazar.", K(1), 2610, 20, F.b, RENK.cizgi, KG(5), 30);
-    kutu("Bildirim_Zemin", K(1), 2760, KG(6), 150, RENK.beyaz, { r: 12 });
-    halka("Bildirim_Durak", K(1) + 52, 2835, 44, RENK.beyaz, RENK.yesil, 11);
-    metin("Bildirim_Baslik", "Şu an: Ölçümler", K(1) + 96, 2826, 26, F.h, RENK.murekkep); metin("Bildirim_Metin", "Önünüzde 1 kişi var, yaklaşık 6 dakika. (örnek)", K(1) + 96, 2860, 18, F.b, RENK.metin2);
+  grup("Evden_Online", function () {
+    kutu("Evden_Zemin", 0, 2360, 1440, 400, RENK.mavi); metin("Evden_Baslik", "Evden başlayın.", K(1) - 2, 2497, 56, F.h, RENK.beyaz, { l: 60, t: -20 });
+    paragraf("Evden_Metin", "Harfin yönünü bulun, renkleri ayırın, çizgilere bakın. Üç dakikalık online ön muayene simülasyonu, tanı koymaz.", K(1), 2549, 20, F.b, RENK.beyaz, KG(5), 30);
+    bil("Btn_Simulasyon", K(1), 2616, "SO_Btn_Simulasyon"); kutu("Evden_Harf_Zemin", K(7), 2440, KG(6), 240, RENK.beyaz, { r: 12 });
+    var h = [[772, 2486, 148], [961, 2515, 90], [1092, 2533, 54], [1187, 2544, 33], [1260, 2550, 20]]; for (var i = 0; i < 5; i++) harfE("Harf_E_" + (i + 1), h[i][0], h[i][1], h[i][2], i % 4);
   });
-  kapanis(3000); altBilgi(3320); ustMenu(0);
+  grup("Telefonda", function () {
+    kutu("Telefonda_Zemin", 0, 2760, 1440, 640, RENK.murekkep);
+    foto("Foto_Foropter", KOK + "/gorsel/muayene.jpg", K(8), 2760, 1440 - K(8), 640, .5, .5);
+    metin("Telefonda_Baslik", "Beklerken\nneyi beklediğinizi bilin.", K(1) - 2, 2890, 56, F.h, RENK.beyaz, { l: 60, t: -20 });
+    paragraf("Telefonda_Metin", "Klinikteyken telefonunuz durağınızı gösterir. Sıra size gelince haber verir, gecikme olursa yeni saati yazar.", K(1), 3010, 20, F.b, RENK.cizgi, KG(5), 30);
+    kutu("Bildirim_Zemin", K(1), 3160, KG(6), 150, RENK.beyaz, { r: 12 });
+    halka("Bildirim_Durak", K(1) + 52, 3235, 44, RENK.beyaz, RENK.yesil, 11);
+    metin("Bildirim_Baslik", "Şu an: Damla ve bekleme", K(1) + 96, 3226, 26, F.h, RENK.murekkep); metin("Bildirim_Metin", "Göz bebeğiniz büyüyor, yaklaşık 12 dakika kaldı. (örnek)", K(1) + 96, 3260, 18, F.b, RENK.metin2);
+  });
+  kapanis(3400); altBilgi(3720); ustMenu(0);
   c.menu = grup("Durum_Menu_Acik", function () {
-    kutu("Menu_Panel", 544, 88, 420, 292, RENK.beyaz, { cizgi: RENK.murekkep, kalin: 2 });
-    for (var i = 0; i < 4; i++) { var y = 130 + i * 68; halka("Panel_Durak_" + i, 588, y, 32, RENK.beyaz, RENK[CIZGILER[i].renk], 8); metin("Panel_Ad_" + i, CIZGILER[i].ad, 620, y + 7, 21, F.bb, RENK.murekkep); metin("Panel_Sure_" + i, CIZGILER[i].dk + " dk", 936, y + 6, 17, F.b, RENK.metin2, { a: "sag" }); }
+    kutu("Menu_Panel", 518, 88, 420, 292, RENK.beyaz, { cizgi: RENK.murekkep, kalin: 2 });
+    for (var i = 0; i < 4; i++) { var y = 130 + i * 68; halka("Panel_Durak_" + i, 562, y, 32, RENK.beyaz, RENK[CIZGILER[i].renk], 8); metin("Panel_Ad_" + i, CIZGILER[i].ad, 594, y + 7, 21, F.bb, RENK.murekkep); metin("Panel_Sure_" + i, CIZGILER[i].dk + " dk", 910, y + 6, 17, F.b, RENK.metin2, { a: "sag" }); }
   });
   return c;
 }

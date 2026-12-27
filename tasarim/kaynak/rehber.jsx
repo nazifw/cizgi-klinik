@@ -9,7 +9,7 @@ function rehberRenkYazi() {
   });
   grup("Tipografi", function () {
     rBaslik(2, "Tipografi", 770);
-    var t = [["H1", "Çizgiyi takip edin", 100, F.h, "Overpass ExtraBold\n100 / 100 px, mobil 42 / 44", 890], ["H2", "Bir check-up, beş durak", 56, F.h, "Overpass ExtraBold\n56 / 60 px, mobil 36 / 40", 1000], ["H3", "Hekim görüşmesi", 24, F.hb, "Overpass Bold\n24 / 30 px", 1086], ["Gövde", "Ziyaretiniz siz gelmeden bellidir.", 18, F.b, "Atkinson Hyperlegible Next\n18 / 28 px, mobil 17 / 26", 1166], ["Küçük", "Bugün, örnek takvim", 16, F.b, "Atkinson Hyperlegible Next\n16 / 25 px", 1246]];
+    var t = [["H1", "Çizgiyi takip edin", 100, F.h, "Overpass ExtraBold\n100 / 100 px, mobil 42 / 44", 890], ["H2", "Bir göz muayenesi", 56, F.h, "Overpass ExtraBold\n56 / 60 px, mobil 36 / 40", 1000], ["H3", "Hekim muayenesi", 24, F.hb, "Overpass Bold\n24 / 30 px", 1086], ["Gövde", "Göz muayeneniz siz gelmeden bellidir.", 18, F.b, "Atkinson Hyperlegible Next\n18 / 28 px, mobil 17 / 26", 1166], ["Küçük", "Bugün, örnek takvim", 16, F.b, "Atkinson Hyperlegible Next\n16 / 25 px", 1246]];
     for (var i = 0; i < 5; i++) { var z = t[i]; metin("Yazi_Ad_" + (i + 1), z[0], K(1), z[5], 17, F.bb, RENK.murekkep); metin("Yazi_Ornek_" + (i + 1), z[1], K(2), z[5], z[2], z[3], RENK.murekkep, { l: z[2], t: z[2] > 50 ? -20 : 0 }); not("Yazi_Olcu_" + (i + 1), z[4], K(10), z[5] - 12); }
   });
 }
@@ -22,7 +22,7 @@ function rehberBilesen() {
     rBaslik(4, "Form elemanları", 1700);
     var f = [["Ad soyad", "Adınız", RENK.metin2, 2, "Normal"], ["Telefon", "0500 000 00 00", RENK.mavi, 3, "Odak"], ["E-posta", "ornek@", RENK.kirmizi, 3, "@ işaretinden sonrasını ekleyin."]];
     for (var i = 0; i < 3; i++) { var x = K(1 + i * 4); metin("Alan_Ad_" + (i + 1), f[i][0], x, 1752, 17, F.bb, RENK.murekkep); kutu("Alan_" + (i + 1), x, 1766, KG(4), 56, RENK.beyaz, { r: 6, cizgi: f[i][2], kalin: f[i][3] }); metin("Alan_Yazi_" + (i + 1), f[i][1], x + 18, 1800, 18, F.b, i ? RENK.murekkep : RENK.metin2); metin("Alan_Not_" + (i + 1), f[i][4], x, 1848, 16, i == 2 ? F.bb : F.b, i == 2 ? RENK.kirmizi : RENK.metin2); }
-    metin("Secim_Ad", "Çizgi", K(1), 1902, 17, F.bb, RENK.murekkep); kutu("Secim", K(1), 1916, KG(4), 56, RENK.beyaz, { r: 6, cizgi: RENK.metin2, kalin: 2 }); metin("Secim_Yazi", "Check-up", K(1) + 18, 1950, 18, F.b, RENK.murekkep); cubuk("Secim_Ok_1", K(4) + 40, 1940, K(4) + 48, 1948, 4, RENK.murekkep); cubuk("Secim_Ok_2", K(4) + 48, 1948, K(4) + 56, 1940, 4, RENK.murekkep);
+    metin("Secim_Ad", "Çizgi", K(1), 1902, 17, F.bb, RENK.murekkep); kutu("Secim", K(1), 1916, KG(4), 56, RENK.beyaz, { r: 6, cizgi: RENK.metin2, kalin: 2 }); metin("Secim_Yazi", "Göz muayenesi", K(1) + 18, 1950, 18, F.b, RENK.murekkep); cubuk("Secim_Ok_1", K(4) + 40, 1940, K(4) + 48, 1948, 4, RENK.murekkep); cubuk("Secim_Ok_2", K(4) + 48, 1948, K(4) + 56, 1940, 4, RENK.murekkep);
     kutu("Onay_Acik", K(5), 1928, 32, 32, RENK.murekkep, { r: 6 }); cubuk("Onay_1", K(5) + 9, 1945, K(5) + 14, 1950, 4, RENK.beyaz); cubuk("Onay_2", K(5) + 14, 1950, K(5) + 24, 1939, 4, RENK.beyaz); metin("Onay_Yazi", "Seçili onay kutusu", K(5) + 46, 1950, 17, F.b, RENK.murekkep);
     halka("Radyo_Secili", K(9) + 16, 1944, 32, RENK.beyaz, RENK.murekkep, 9); metin("Radyo_Yazi", "Seçili durak", K(9) + 46, 1950, 17, F.b, RENK.murekkep); halka("Radyo_Bos", K(11) + 16, 1944, 32, RENK.beyaz, RENK.murekkep, 3); metin("Radyo_Yazi_2", "Boş durak", K(11) + 46, 1950, 17, F.b, RENK.murekkep);
   });

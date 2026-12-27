@@ -13,3 +13,9 @@ function artikTemizle(f) {
   (function w(c) { for (var j = c.layers.length - 1; j >= 0; j--) { var l = c.layers[j]; if (l.typename == "LayerSet") w(l); else if (/^Katman \d+$/.test(l.name)) { var b = l.bounds, bos = b[2].as("px") - b[0].as("px") <= 0; r.push(c.name + "/" + l.name + " bos=" + bos + " " + b); if (bos) l.remove(); else l.name = "Zemin_Ek"; } } })(d);
   kaydetPSD(TES + f + ".psd"); d.close(SaveOptions.DONOTSAVECHANGES); var o = new File(KOK + "/rapor.txt"); o.open("a"); o.writeln(f + " -> " + r.join(";")); o.close();
 }
+// Artboard zeminlerinin tam genislikte oldugunu yazar
+function zeminBak() {
+  var d = app.open(new File(TES + "04-Web_Arayuz/web.psd")), r = [];
+  for (var i = 0; i < d.layerSets.length; i++) { var a = d.layerSets[i]; (function w(c) { for (var j = 0; j < c.layers.length; j++) { var l = c.layers[j]; if (l.typename == "LayerSet") w(l); else if (/_Zemin$/.test(l.name)) { var b = l.bounds; r.push(a.name + "/" + l.name + " " + b[0].as("px") + "-" + b[2].as("px")); } } })(a); }
+  d.close(SaveOptions.DONOTSAVECHANGES); var o = new File(KOK + "/rapor.txt"); o.open("w"); o.writeln(r.join("\n")); o.close();
+}

@@ -1,18 +1,18 @@
 var DURAK = [
   ["Karşılama", "5 dk", "Giriş", "Telefonunuzdaki kodu okutun. Çizginiz açılır, ilk odanız ekranda görünür."],
-  ["Ölçümler", "10 dk", "Oda 1", "Boy, kilo, tansiyon ve nabız ölçülür. Değerler dosyanıza yazılır, tekrar sorulmaz."],
-  ["Kan alma", "10 dk", "Oda 2", "Hekiminizin istediği tüm testler için tek seferde numune alınır."],
-  ["Hekim görüşmesi", "30 dk", "Oda 4", "Ölçümleriniz ve geçmişiniz hekimin önündedir. Süre sizin sorularınıza ayrılır."],
-  ["Planınız", "15 dk", "Oda 4", "Sonraki adımlar birlikte yazılır ve telefonunuza gönderilir."]
+  ["Ölçümler", "10 dk", "Oda 1", "Göz numaranız ve göz tansiyonunuz ölçülür. Değerler dosyanıza yazılır, tekrar sorulmaz."],
+  ["Damla ve bekleme", "20 dk", "Oda 2", "Hekim gerekli görürse damla damlatılır. Göz bebeğiniz büyürken telefonunuz kalan süreyi gösterir."],
+  ["Hekim muayenesi", "20 dk", "Oda 4", "Hekim göz dibinize bakar, gördüğünü sade bir dille anlatır ve sorularınızı yanıtlar."],
+  ["Planınız", "5 dk", "Oda 4", "Reçeteniz ve kontrol tarihiniz birlikte yazılır, telefonunuza gönderilir."]
 ];
-function checkupSayfasi() {
+function muayeneSayfasi() {
   grup("Hero", function () {
     kutu("Hero_Zemin", 0, 88, 1440, 592, RENK.yesil);
-    metin("Hero_Baslik", "Check-up", K(1) - 6, 270, 132, F.h, RENK.beyaz, { l: 132, t: -25 });
-    paragraf("Hero_Metin", "Ölçüm, kan alma ve hekim görüşmesi tek ziyarette. Beş durak, yaklaşık 70 dakika.", K(8), 212, 22, F.b, RENK.beyaz, KG(5), 33);
-    bil("Btn_Birincil_Normal", K(8), 284, "SO_Btn_Randevu");
-    kutu("Hero_Cizgi", 0, 485, K(1) + 14 + 4 * 252, 14, RENK.beyaz);
-    for (var i = 0; i < 5; i++) { var x = K(1) + i * 252; halka("Hero_Durak_" + (i + 1), x + 20, 492, 40, RENK.yesil, RENK.beyaz, 9); metin("Hero_Durak_Ad_" + (i + 1), DURAK[i][0], x, 556, 24, F.hb, RENK.beyaz); metin("Hero_Durak_Sure_" + (i + 1), DURAK[i][1], x, 588, 18, F.b, RENK.beyaz); }
+    metin("Hero_Baslik", "Göz\nmuayenesi", K(1) - 5, 251, 112, F.h, RENK.beyaz, { l: 112, t: -20 });
+    paragraf("Hero_Metin", "Ölçüm, damla ve hekim muayenesi tek ziyarette. Beş durak, yaklaşık 60 dakika.", K(8), 202, 22, F.b, RENK.beyaz, KG(5), 33);
+    bil("Btn_Birincil_Normal", K(8), 268, "SO_Btn_Randevu");
+    kutu("Hero_Cizgi", 0, 503, K(1) + 14 + 4 * 252, 14, RENK.beyaz);
+    for (var i = 0; i < 5; i++) { var x = K(1) + i * 252; halka("Hero_Durak_" + (i + 1), x + 20, 510, 40, RENK.yesil, RENK.beyaz, 9); metin("Hero_Durak_Ad_" + (i + 1), DURAK[i][0], x, 574, 24, F.hb, RENK.beyaz); metin("Hero_Durak_Sure_" + (i + 1), DURAK[i][1], x, 606, 18, F.b, RENK.beyaz); }
   });
   grup("Durak_Durak", function () {
     kutu("Duraklar_Zemin", 0, 680, 1440, 900, RENK.beyaz);
@@ -24,9 +24,9 @@ function checkupSayfasi() {
     }
   });
   grup("Gelmeden_Once", function () {
-    kutu("Hazirlik_Zemin", 0, 1580, 1440, 640, RENK.zemin); foto("Foto_Tup", KOK + "/gorsel/tup.jpg", 0, 1580, K(6), 640, .2, .5);
+    kutu("Hazirlik_Zemin", 0, 1580, 1440, 640, RENK.zemin); foto("Foto_Gozluk", KOK + "/gorsel/gozluk.jpg", 0, 1580, K(6), 640, .2, .5);
     metin("Hazirlik_Baslik", "Gelmeden önce", K(7), 1710, 56, F.h, RENK.murekkep, { l: 60, t: -20 });
-    var h = [["Aç gelip gelmeyeceğinizi sorun", "Bazı testler açlık ister. Randevu onayınızda yazar."], ["İlaç listenizi hazırlayın", "Kullandığınız ilaçları hekiminize danışmadan bırakmayın."], ["Eski sonuçlarınızı getirin", "Kağıt ya da dosya fark etmez, karşılamada eklenir."]];
+    var h = [["Araba kullanmadan gelin", "Damla damlatılırsa görmeniz birkaç saat bulanıklaşabilir."], ["Gözlük ve lensinizi getirin", "Lensi ne zaman çıkaracağınız randevu onayınızda yazar."], ["Güneş gözlüğü alın", "Damladan sonra ışık sizi rahatsız edebilir."]];
     for (var i = 0; i < 3; i++) { var y = 1790 + i * 120; kutu("Onay_Kutu_" + (i + 1), K(7), y, 32, 32, RENK.yesil, { r: 6 }); cubuk("Onay_A_" + (i + 1), K(7) + 9, y + 17, K(7) + 14, y + 22, 4, RENK.beyaz); cubuk("Onay_B_" + (i + 1), K(7) + 14, y + 22, K(7) + 24, y + 11, 4, RENK.beyaz); metin("Hazirlik_Ad_" + (i + 1), h[i][0], K(7) + 56, y + 25, 24, F.hb, RENK.murekkep); metin("Hazirlik_Metin_" + (i + 1), h[i][1], K(7) + 56, y + 58, 18, F.b, RENK.metin2); }
   });
   kapanis(2220); altBilgi(2540); ustMenu(1);
@@ -52,5 +52,5 @@ function nasilSayfasi() {
     var q = ["Sonuçlarımı kim görür?", "Telefonum yoksa ne olur?", "Randevumu değiştirebilir miyim?", "Yakınım adıma takip edebilir mi?"], y = 1740;
     for (var i = 0; i < 4; i++) { kutu("Soru_Ayrac_" + (i + 1), K(7), y, KG(6), 2, RENK.beyaz); metin("Soru_" + (i + 1), q[i], K(7), y + 52, 24, F.hb, RENK.beyaz); cubuk("Soru_Yatay_" + (i + 1), K(12) + 56, y + 43, K(12) + 74, y + 43, 4, RENK.beyaz); if (i) cubuk("Soru_Dikey_" + (i + 1), K(12) + 65, y + 34, K(12) + 65, y + 52, 4, RENK.beyaz); if (!i) paragraf("Cevap_1", "Siz ve sizi gören hekim. Başka biriyle paylaşmak isterseniz izni siz verir, istediğinizde geri alırsınız.", K(7), y + 90, 18, F.b, RENK.beyaz, 520, 28); y += i ? 88 : 176; }
   });
-  kapanis(2340); altBilgi(2660); ustMenu(2);
+  kapanis(2340); altBilgi(2660); ustMenu(3);
 }
