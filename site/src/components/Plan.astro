@@ -1,0 +1,18 @@
+---
+// Klinik kat plani. Oda adlari duraklarin oda bilgisinden gelir; her hizmetin yolu ayni veriden cizilir.
+import { cizgiler, type Dil } from '../lib/icerik';
+const { dil, secili = 'muayene', alt } = Astro.props as { dil: Dil; secili?: string; alt: string };
+const X = [215, 385, 555]; const YER = [[X[0], 95], [X[1], 95], [X[0], 345], [X[2], 95], [X[1], 345], [X[2], 345]]; const KORIDOR = 220;
+const odaNo = (o: string) => Number(o.replace(/\D/g, '')); const odaAd = dil === 'tr' ? 'Oda' : 'Room';
+const yollari = cizgiler.map((c) => {
+  const no = c.duraklar.tr.map((d) => odaNo(d.oda)), tek = [...new Set(no.filter(Boolean))]; let d = `M0 ${KORIDOR}H48`;
+  tek.forEach((n, i) => { const [x, y] = YER[n - 1]!; d += i === tek.length - 1 ? `H${x}V${y}` : `H${x - 22}V${y}H${x + 22}V${KORIDOR}`; });
+  return { id: c.id, renk: c.renk, d, odalar: tek, noktalar: [0, ...tek].map((n) => ({ x: n ? YER[n - 1]![0] : 48, y: n ? YER[n - 1]![1] : KORIDOR, d: no.map((o, i) => (o === n ? i : -1)).filter((i) => i >= 0).join(' ') })) };
+});
+---
+<svg class="plan" viewBox="0 0 650 440" role="img" aria-label={alt} data-secili={secili}>
+  <path class="plan-zemin" d="M0 170H650V270H0Z" />
+  {YER.map(([x, y], i) => <g class="plan-oda" data-c={yollari.filter((c) => c.odalar.includes(i + 1)).map((c) => c.id).join(' ')}><path d={y! < KORIDOR ? `M${x! - 34} 170H${x! - 75}V10H${x! + 75}V170H${x! + 34}` : `M${x! - 34} 270H${x! - 75}V430H${x! + 75}V270H${x! + 34}`} /><text x={x} y={y! < KORIDOR ? 48 : 408}>{odaAd} {i + 1}</text></g>)}
+  <text class="plan-giris" x="48" y="156">{dil === 'tr' ? 'Giriş' : 'Entrance'}</text>
+  {yollari.map((c) => <g class="plan-yol" data-yol={c.id} style={`--renk:var(--${c.renk})`}><path d={c.d} pathLength="1" />{c.noktalar.map((n) => <circle cx={n.x} cy={n.y} r="15" data-d={n.d} />)}</g>)}
+</svg>

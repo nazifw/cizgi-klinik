@@ -23,6 +23,8 @@ function kart(r: Randevu, c: C) {
     if (r.durum === 'bitti' || (klinikte && i < r.durak)) li.className = 'gecti'; if (klinikte && i === r.durak) li.setAttribute('aria-current', 'step'); li.append(h, z, a, o); return li;
   }));
   if (klinikte) { const d = c.duraklar[r.durak], s = $('.rkart-simdi'); s.hidden = false; s.textContent = `${t.simdi}: ${d.ad}, ${d.oda}. ${d.kisa} ${t.kalan} ${c.duraklar.slice(r.durak).reduce((x, y) => x + y.dk, 0)} ${v.dk}.`; $('.rkart-not').hidden = false; }
+  const harita = e.querySelector<SVGElement>('.plan')!; harita.dataset.secili = c.id;
+  if (klinikte) harita.querySelectorAll(`[data-yol="${c.id}"] circle`).forEach((n) => { const l = (n as SVGElement).dataset.d!.split(' ').map(Number); n.classList.toggle('simdi', l.includes(r.durak)); n.classList.toggle('gecti', Math.max(...l) < r.durak); });
   const is = (k: string, gor: boolean, yazi?: string) => { const b = $(`[data-is="${k}"]`); b.hidden = !gor; if (yazi) b.textContent = yazi; };
   const plan = r.durum === 'bekliyor', d = duzenle === r.kod;
   is('geldim', plan && !gec); is('sonraki', klinikte, r.durak === c.duraklar.length - 1 ? t.bitir : t.sonraki); is('degistir', plan && !d); is('takvim', plan && !gec); is('iptal', plan && !gec, onay === r.kod ? t.eminim : t.iptal); is('sil', !aktif(r) || gec);

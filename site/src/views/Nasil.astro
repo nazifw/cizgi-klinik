@@ -1,12 +1,20 @@
 ---
 import Layout from '../components/Layout.astro'; import Durak from '../components/Durak.astro'; import Kapanis from '../components/Kapanis.astro'; import Gorsel from '../components/Gorsel.astro';
-import koridor from '../assets/koridor.jpg'; import { m, yollar, type Dil } from '../lib/icerik';
-const { dil } = Astro.props as { dil: Dil }; const t = m[dil];
+import Plan from '../components/Plan.astro'; import Goz from '../components/Goz.astro';
+import koridor from '../assets/koridor.jpg'; import { m, gt, cizgiler, yollar, type Dil } from '../lib/icerik';
+const { dil } = Astro.props as { dil: Dil }; const t = m[dil], g = gt[dil];
 const a = dil === 'tr' ? 'Çizgi Klinik’te randevu, karşılama, bekleme ve sonuç adımları nasıl ilerler? Gelmeden, klinikte ve eve dönünce sizi bekleyen duraklar.' : 'How booking, arrival, waiting and results work at Çizgi Klinik: the stops before your visit, at the clinic and back home.';
 ---
 <Layout dil={dil} baslik={`${t.nasil} | Çizgi Klinik`} aciklama={a} yollari={yollar.nasil} aktif="nasil">
   <section class="nasil-hero" aria-labelledby="h1"><Gorsel src={koridor} alt={t.koridorAlt} sizes="100vw" oncelik class="nasil-foto" /><div class="kap"><div class="tabela"><h1 id="h1">{t.nasil}</h1><p class="buyuk">{t.nasilMetin}</p></div></div></section>
   <section class="adimlar" aria-label={t.nasil}><ol class="kap">{t.adimlar.map((x) => <li><h2>{x[0]}</h2><Durak /><div><h3>{x[1]}</h3><p>{x[2]}</p></div><div><h3>{x[3]}</h3><p>{x[4]}</p></div></li>)}</ol></section>
+  <section class="planda" aria-labelledby="plan-b"><div class="kap kesit" data-secici data-secili="muayene"><div class="kesit-metin"><h2 id="plan-b">{g.plan[0]}<br />{g.plan[1]}</h2><p class="buyuk">{g.planMetin}</p>
+      <fieldset class="secenekler"><legend class="gizli">{t.hizmetSec}</legend>{cizgiler.map((c) => <label class="sekme"><input type="radio" name="plan" value={c.id} checked={c.id === 'muayene'} /><span>{c.ad[dil]}</span></label>)}</fieldset>
+      <div aria-live="polite">{cizgiler.map((c) => <p class="aciklama" data-p={c.id} hidden={c.id !== 'muayene'}>{c.duraklar[dil].map((d) => `${d.ad} (${d.oda})`).join(' → ')}</p>)}</div></div><div class="cerceve"><Plan dil={dil} alt={g.planAlt} /></div></div></section>
+  <section class="gozde" aria-labelledby="goz-b"><div class="kap kesit ters" data-secici data-secili="kornea"><div class="cerceve"><Goz alt={g.gozAlt} /></div><div class="kesit-metin"><h2 id="goz-b">{g.goz[0]}<br />{g.goz[1]}</h2>
+      <fieldset class="secenekler"><legend class="gizli">{g.gozSec}</legend>{g.parca.map(([id, ad], i) => <label class="sekme"><input type="radio" name="parca" value={id} checked={i === 0} /><span>{ad}</span></label>)}</fieldset>
+      <div aria-live="polite">{g.parca.map(([id, , yazi], i) => <p class="aciklama buyuk" data-p={id} hidden={i !== 0}>{yazi}</p>)}</div></div></div></section>
   <section class="veri" aria-labelledby="veri-b"><div class="kap"><h2 id="veri-b">{t.veri[0]}<br />{t.veri[1]}</h2><div>{t.sorular.map(([s, c], i) => <details open={i === 0}><summary><h3>{s}</h3><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18"/><path class="dik" d="M12 3v18"/></svg></summary><p>{c}</p></details>)}</div></div></section>
   <Kapanis dil={dil} />
 </Layout>
+<script>import '../lib/gorsel';</script>
