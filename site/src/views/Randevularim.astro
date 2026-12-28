@@ -1,0 +1,23 @@
+---
+import Layout from '../components/Layout.astro'; import Buton from '../components/Buton.astro'; import Durak from '../components/Durak.astro';
+import { m, rt, yol, yollar, cizgiler, saatler, saatYaz, sure, type Dil } from '../lib/icerik';
+const { dil } = Astro.props as { dil: Dil }; const t = m[dil], r = rt[dil];
+const veri = JSON.stringify({ dil, dk: t.dk, konum: t.adres, t: r, saatler, cizgiler: cizgiler.map((c) => ({ id: c.id, renk: c.renk, ad: c.ad[dil], sure: sure(c), duraklar: c.duraklar[dil].map((x) => ({ ad: x.ad, dk: x.dk, oda: x.oda, kisa: x.kisa })) })) });
+---
+<Layout dil={dil} baslik={`${t.randevularim} | Çizgi Klinik`} aciklama={r.aciklama} yollari={yollar.randevularim} aktif="randevularim">
+  <section class="iletisim-hero" aria-labelledby="h1"><div class="kap iki"><h1 id="h1">{t.randevularim}</h1><p class="buyuk">{r.metin}</p></div></section>
+  <section class="takip-liste kap" aria-label={r.liste} data-veri={veri} data-hata={t.hata.tarih}>
+    <noscript><p>{r.js}</p></noscript><p class="gizli" role="status"></p>
+    <div class="bos" hidden><span class="bos-cizgi" aria-hidden="true"><Durak /></span><h2>{r.bos}</h2><p class="buyuk">{r.bosMetin}</p><div class="islem"><Buton href={yol(yollar.iletisim[dil])}>{t.randevu}</Buton><Buton tur="ikincil" type="button" data-ornek>{r.ornek}</Buton></div></div>
+    <ol class="kartlar"></ol>
+    <template><li class="rkart" tabindex="-1">
+      <div class="rkart-ust"><div><p class="rkart-kod"></p><h2></h2><p class="rkart-zaman"></p></div><p class="rozet"></p></div>
+      <p class="rkart-simdi" hidden></p>
+      <ol class="rduraklar"></ol>
+      <form class="rdegis" hidden><p class="alan"><label><span class="rl">{t.tarih}</span><input type="date" name="tarih" required /></label></p><p class="alan"><label><span class="rl">{t.saat}</span><select name="saat">{saatler.map((s) => <option value={s}>{saatYaz(s, dil)}</option>)}</select></label></p><p class="hata" role="alert"></p><div class="islem"><Buton type="submit">{r.kaydet}</Buton><Buton tur="ikincil" type="button" data-is="vazgec">{r.vazgec}</Buton></div></form>
+      <div class="islem ana-islem"><Buton type="button" data-is="geldim">{r.geldim}</Buton><Buton type="button" data-is="sonraki">{r.sonraki}</Buton><Buton tur="ikincil" type="button" data-is="degistir">{r.degistir}</Buton><Buton tur="ikincil" type="button" data-is="takvim">{r.takvim}</Buton><Buton tur="ikincil" type="button" data-is="iptal">{r.iptal}</Buton><Buton tur="ikincil" type="button" data-is="sil">{r.sil}</Buton></div>
+      <p class="ipucu rkart-not" hidden>{r.canlandirma}</p>
+    </li></template>
+  </section>
+</Layout>
+<script>import '../lib/takip';</script>

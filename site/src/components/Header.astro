@@ -4,7 +4,7 @@ import Tema from './Tema.astro'; import { m, yollar, yol, cizgiler, sure, type D
 const { dil, aktif, diger } = Astro.props as { dil: Dil; aktif: string; diger: string };
 const t = m[dil];
 const oge = (k: string, ad: string, p: string) => ({ k, ad, p });
-const son = [oge('online', t.online, yollar.online[dil]), oge('nasil', t.nasil, yollar.nasil[dil]), oge('iletisim', t.iletisim, yollar.iletisim[dil])];
+const son = [oge('online', t.online, yollar.online[dil]), oge('nasil', t.nasil, yollar.nasil[dil]), oge('randevularim', t.randevularim, yollar.randevularim[dil]), oge('iletisim', t.iletisim, yollar.iletisim[dil])];
 ---
 <header class="ust">
   <div class="kap ust-ic">
@@ -17,7 +17,7 @@ const son = [oge('online', t.online, yollar.online[dil]), oge('nasil', t.nasil, 
           <li><a href={yol(yollar.ana[dil])} aria-current={aktif === 'ana' ? 'page' : undefined}><Durak />{t.ana}</a></li>
           <li class="acilir"><button type="button" aria-expanded="false" aria-controls="cizgi-paneli" class:list={{ secili: aktif.startsWith('cizgi') }}><Durak />{t.cizgiler}<svg class="ok" width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M2 2l5 5 5-5"/></svg></button>
             <ul class="panel" id="cizgi-paneli">{cizgiler.map((c) => <li><a href={yol(yollar.cizgi(c)[dil])} style={`--renk:var(--${c.renk})`} aria-current={aktif === `cizgi-${c.id}` ? 'page' : undefined}><Durak />{c.ad[dil]}<span class="sure">{sure(c)} {t.dk}</span></a></li>)}</ul></li>
-          {son.map((o) => <li><a href={yol(o.p)} aria-current={aktif === o.k ? 'page' : undefined}><Durak />{o.ad}</a></li>)}
+          {son.map((o) => <li class={o.k}><a href={yol(o.p)} aria-current={aktif === o.k ? 'page' : undefined}><Durak />{o.ad}</a></li>)}
         </ul>
       </nav>
       <div class="dil" role="group" aria-label={t.dil}>
