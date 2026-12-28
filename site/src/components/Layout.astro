@@ -1,12 +1,12 @@
 ---
 import '../styles/tokens.css'; import '../styles/global.css';
 import Header from './Header.astro'; import Footer from './Footer.astro';
-import { m, yol, yollar, cizgiler, type Dil } from '../lib/icerik';
+import { klinikBilgi as kb, m, yol, yollar, cizgiler, type Dil } from '../lib/icerik';
 interface Props { dil: Dil; baslik: string; aciklama: string; yollari: Record<Dil, string>; aktif: string; noindex?: boolean }
 const { dil, baslik, aciklama, yollari, aktif, noindex } = Astro.props;
 const tam = (p: string) => new URL(yol(p), Astro.site).href;
 const kanonik = tam(yollari[dil]); const diger = yollari[dil === 'tr' ? 'en' : 'tr'];
-const klinik = { '@type': 'MedicalClinic', '@id': tam('/') + '#klinik', name: 'Çizgi Klinik', url: tam('/'), description: m[dil].not, openingHours: ['Mo-Fr 08:00-19:00', 'Sa 09:00-14:00'], availableService: cizgiler.map((c) => ({ '@type': 'MedicalProcedure', name: c.ad[dil], url: tam(yollar.cizgi(c)[dil]) })) };
+const klinik = { '@type': 'MedicalClinic', '@id': tam('/') + '#klinik', name: 'Çizgi Klinik', url: tam('/'), description: m[dil].not, telephone: kb.tel, email: kb.eposta, address: { '@type': 'PostalAddress', addressLocality: 'Muratpaşa', addressRegion: 'Antalya', addressCountry: 'TR' }, openingHours: ['Mo-Fr 08:00-19:00', 'Sa 09:00-14:00'], availableService: cizgiler.map((c) => ({ '@type': 'MedicalProcedure', name: c.ad[dil], url: tam(yollar.cizgi(c)[dil]) })) };
 const sayfa = { '@type': 'WebPage', '@id': kanonik, url: kanonik, name: baslik, description: aciklama, inLanguage: dil, about: { '@id': klinik['@id'] }, isPartOf: { '@type': 'WebSite', name: 'Çizgi Klinik', url: tam('/') } };
 const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [klinik, sayfa] }).replace(/</g, '\\u003c');
 // Boyamadan once calisir: secilen tema sayfa acilirken yanip sonmez. Varsayilan, PSD'deki acik temadir.

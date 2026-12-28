@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { m, yollar, yol, cizgiler, type Dil } from '../lib/icerik';
+import { klinikBilgi as kb, m, yollar, yol, cizgiler, type Dil } from '../lib/icerik';
 const { dil } = Astro.props as { dil: Dil }; const t = m[dil];
 ---
 <footer class="alt">
@@ -8,6 +8,6 @@ const { dil } = Astro.props as { dil: Dil }; const t = m[dil];
     <div class="alt-not"><Logo acik /><p>{t.not}</p><p>{t.gorseller}</p></div>
     <nav aria-label={t.sayfalar}><h2>{t.sayfalar}</h2><ul><li><a href={yol(yollar.ana[dil])}>{t.ana}</a></li><li><a href={yol(yollar.online[dil])}>{t.online}</a></li><li><a href={yol(yollar.nasil[dil])}>{t.nasil}</a></li><li><a href={yol(yollar.iletisim[dil])}>{t.iletisim}</a></li></ul></nav>
     <nav aria-label={t.cizgiler}><h2>{t.cizgiler}</h2><ul>{cizgiler.map((c) => <li><a href={yol(yollar.cizgi(c)[dil])}>{c.ad[dil]}</a></li>)}</ul></nav>
-    <div class="alt-klinik"><h2>{t.klinik}</h2><ul>{t.saatlerimiz.map((s) => <li>{s}</li>)}<li>{t.adres}</li></ul></div>
+    <div class="alt-klinik"><h2>{t.klinik}</h2><ul>{t.saatlerimiz.map((s) => <li>{s}</li>)}<li>{t.adres}</li><li><a href={`tel:${kb.tel}`}>{kb.telYazi}</a></li><li><a href={`mailto:${kb.eposta}`}>{kb.eposta}</a></li></ul></div>
   </div>
 </footer>

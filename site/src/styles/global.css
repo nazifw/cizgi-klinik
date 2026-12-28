@@ -111,6 +111,8 @@ form#form { display: grid; gap: 24px; } .form-iki { display: grid; gap: 24px; } 
 .tamam { display: grid; grid-template-columns: 56px 1fr; gap: 20px; } .tamam .halka { --cap: 56px; --kalin: 13px; } .tamam p { margin-top: 12px; } .tamam-ozet { font-weight: 700; font-size: 1.3125rem; } .tamam .btn { margin-top: 28px; }
 aside { background: var(--zemin); border-radius: var(--k3); padding: 28px 24px; align-self: start; } aside h2 { font-size: 2.125rem; } aside h3 { font-size: 1.125rem; margin-top: 24px; } .acil { margin-top: 24px; font-weight: 700; color: var(--kirmizi); }
 
+.baglanti { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; overflow-wrap: anywhere; }
+
 /* Tema dugmesi ve koyu temaya ozel duzeltmeler */
 .tema { display: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--k1); background: none; } [data-tema] .tema.bar { display: grid; margin-left: auto; margin-right: 4px; } .tema svg { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--egri); } .tema:hover svg { transform: rotate(-20deg); }
 .tema .gunes, [data-tema='koyu'] .tema .ay { display: none; } [data-tema='koyu'] .tema .gunes { display: block; }

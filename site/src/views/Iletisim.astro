@@ -1,6 +1,6 @@
 ---
 import Layout from '../components/Layout.astro'; import Buton from '../components/Buton.astro'; import Durak from '../components/Durak.astro';
-import { m, yollar, cizgiler, saatler, saatYaz, type Dil } from '../lib/icerik';
+import { klinikBilgi as kb, m, yollar, cizgiler, saatler, saatYaz, type Dil } from '../lib/icerik';
 const { dil } = Astro.props as { dil: Dil }; const t = m[dil];
 const a = dil === 'tr' ? 'Çizgi Klinik’ten randevu isteyin: çizginizi ve saatinizi seçin, iletişim bilgilerinizi yazın. Çalışma saatleri ve adres.' : 'Request a visit at Çizgi Klinik: choose your line and time, and leave your contact details. Opening hours and address.';
 const alan = [['ad', t.ad, 'text', 'name', ''], ['telefon', t.telefon, 'tel', 'tel', '0500 000 00 00'], ['eposta', t.eposta, 'email', 'email', dil === 'tr' ? 'ornek@site.com' : 'name@site.com']];
@@ -20,7 +20,7 @@ const alan = [['ad', t.ad, 'text', 'name', ''], ['telefon', t.telefon, 'tel', 't
       </form>
       <div class="tamam" tabindex="-1" hidden style="--renk:var(--yesil)"><Durak /><div><h2>{t.tamam}</h2><p class="tamam-ozet"></p><p>{t.tamamMetin}</p><Buton tur="ikincil" type="button" class="yeni">{t.yeni}</Buton></div></div>
     </div>
-    <aside aria-labelledby="ulas"><h2 id="ulas">{t.ulas}</h2><h3>{t.calisma}</h3>{t.saatlerimiz.map((s) => <p>{s}</p>)}<h3>{t.adresB}</h3><p>{t.adres}</p><p class="acil">{t.acil}</p></aside>
+    <aside aria-labelledby="ulas"><h2 id="ulas">{t.ulas}</h2><h3>{t.calisma}</h3>{t.saatlerimiz.map((s) => <p>{s}</p>)}<h3>{t.adresB}</h3><p>{t.adres}</p><p><a class="baglanti" href={kb.harita} target="_blank" rel="noopener">{t.haritaAc}</a></p><h3>{t.telefon}</h3><p><a class="baglanti" href={`tel:${kb.tel}`}>{kb.telYazi}</a></p><h3>{t.eposta}</h3><p><a class="baglanti" href={`mailto:${kb.eposta}`}>{kb.eposta}</a></p><p class="acil">{t.acil}</p></aside>
   </div></section>
 </Layout>
 <script>import '../lib/form';</script>
