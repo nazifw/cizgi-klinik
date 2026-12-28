@@ -9,6 +9,8 @@ const kanonik = tam(yollari[dil]); const diger = yollari[dil === 'tr' ? 'en' : '
 const klinik = { '@type': 'MedicalClinic', '@id': tam('/') + '#klinik', name: 'Çizgi Klinik', url: tam('/'), description: m[dil].not, openingHours: ['Mo-Fr 08:00-19:00', 'Sa 09:00-14:00'], availableService: cizgiler.map((c) => ({ '@type': 'MedicalProcedure', name: c.ad[dil], url: tam(yollar.cizgi(c)[dil]) })) };
 const sayfa = { '@type': 'WebPage', '@id': kanonik, url: kanonik, name: baslik, description: aciklama, inLanguage: dil, about: { '@id': klinik['@id'] }, isPartOf: { '@type': 'WebSite', name: 'Çizgi Klinik', url: tam('/') } };
 const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [klinik, sayfa] }).replace(/</g, '\\u003c');
+// Boyamadan once calisir: secilen tema sayfa acilirken yanip sonmez. Varsayilan, PSD'deki acik temadir.
+const temaKod = `(function(){var d=document.documentElement,t='acik';try{if(localStorage.getItem('tema')==='koyu')t='koyu'}catch(e){}d.dataset.tema=t;if(t==='koyu')document.querySelector('meta[name=theme-color]').content='#0A0F0D'})()`;
 ---
 <!doctype html>
 <html lang={dil}>
@@ -18,7 +20,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [klinik,
     {noindex ? <meta name="robots" content="noindex" /> : <><link rel="canonical" href={kanonik} /><link rel="alternate" hreflang="tr" href={tam(yollari.tr)} /><link rel="alternate" hreflang="en" href={tam(yollari.en)} /><link rel="alternate" hreflang="x-default" href={tam(yollari.tr)} /></>}
     <meta property="og:type" content="website" /><meta property="og:site_name" content="Çizgi Klinik" /><meta property="og:title" content={baslik} /><meta property="og:description" content={aciklama} /><meta property="og:url" content={kanonik} /><meta property="og:locale" content={dil === 'tr' ? 'tr_TR' : 'en_US'} />
     <meta property="og:image" content={tam('/og.jpg')} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content={m.tr.h1.join(' ')} /><meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#FFC61A" /><link rel="icon" href={yol('/favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#FFC61A" /><script is:inline set:html={temaKod} /><link rel="icon" href={yol('/favicon.svg')} type="image/svg+xml" />
     {['overpass-800', 'atkinsonhyperlegiblenext-400'].map((f) => <link rel="preload" as="font" type="font/woff2" crossorigin href={yol(`/fonts/${f}.woff2`)} />)}
     <style is:inline define:vars={{}} set:html={[['Overpass', 700, 'overpass-700'], ['Overpass', 800, 'overpass-800'], ['Atkinson Hyperlegible Next', 400, 'atkinsonhyperlegiblenext-400'], ['Atkinson Hyperlegible Next', 700, 'atkinsonhyperlegiblenext-700']].map(([a, w, f]) => `@font-face{font-family:'${a}';font-weight:${w};font-display:swap;src:url(${yol(`/fonts/${f}.woff2`)}) format('woff2')}`).join('')}></style>
     <script type="application/ld+json" is:inline set:html={ld} />
@@ -28,6 +30,6 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [klinik,
     <Header dil={dil} aktif={aktif} diger={diger} />
     <main id="icerik" tabindex="-1"><slot /></main>
     <Footer dil={dil} />
-    <script>import '../lib/menu';</script>
+    <script>import '../lib/menu'; import '../lib/tema';</script>
   </body>
 </html>

@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro'; import Buton from './Buton.astro'; import Durak from './Durak.astro';
-import { m, yollar, yol, cizgiler, sure, type Dil } from '../lib/icerik';
+import Tema from './Tema.astro'; import { m, yollar, yol, cizgiler, sure, type Dil } from '../lib/icerik';
 const { dil, aktif, diger } = Astro.props as { dil: Dil; aktif: string; diger: string };
 const t = m[dil];
 const oge = (k: string, ad: string, p: string) => ({ k, ad, p });
@@ -9,6 +9,7 @@ const son = [oge('online', t.online, yollar.online[dil]), oge('nasil', t.nasil, 
 <header class="ust">
   <div class="kap ust-ic">
     <a class="logo-link" href={yol(yollar.ana[dil])} aria-label={`Çizgi Klinik, ${t.ana}`}><Logo /></a>
+    <Tema ad={t.koyuTema} class="bar" />
     <button class="hamburger" type="button" aria-expanded="false" aria-controls="menu" aria-label={t.menuAc} data-ac={t.menuAc} data-kapat={t.menuKapat}><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path class="c1" d="M2 5h24"/><path class="c2" d="M2 14h24"/><path class="c3" d="M2 23h24"/></svg></button>
     <div class="menu" id="menu">
       <nav aria-label={t.menu}>
@@ -22,6 +23,7 @@ const son = [oge('online', t.online, yollar.online[dil]), oge('nasil', t.nasil, 
       <div class="dil" role="group" aria-label={t.dil}>
         {(['tr', 'en'] as Dil[]).map((l) => l === dil ? <span class="dil-oge" aria-current="true"><span class="kisa">{l.toUpperCase()}</span><span class="uzun">{l === 'tr' ? 'Türkçe' : 'English'}</span></span> : <a class="dil-oge" href={yol(diger)} lang={l} hreflang={l} aria-label={l === 'tr' ? 'TR, Türkçe' : 'EN, English'}><span class="kisa">{l.toUpperCase()}</span><span class="uzun">{l === 'tr' ? 'Türkçe' : 'English'}</span></a>)}
       </div>
+      <Tema ad={t.koyuTema} />
       <p class="menu-saat">{t.saatlerimiz.map((s) => <span>{s}</span>)}</p>
       <Buton href={yol(yollar.iletisim[dil])} class="menu-btn">{t.randevu}</Buton>
     </div>

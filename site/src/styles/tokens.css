@@ -2,6 +2,9 @@
 :root {
   --sari: #FFC61A; --murekkep: #17201C; --mavi: #1747C9; --kirmizi: #C2331B; --yesil: #0B7348;
   --beyaz: #FFFFFF; --zemin: #EEF2EF; --cizgi: #CBD4CE; --metin2: #4A5851; --pasif: #DDE3DF; --pasif-metin: #6B7771;
+  /* Temayla degisen yuzeyler. --ak ve --kara iki temada da sabittir (test ekrani, koyu bolumler). */
+  --ak: #FFFFFF; --kara: #17201C; --ak2: #CBD4CE; --cizgi-acik: #CBD4CE;
+  --ana-zemin: var(--sari); --ana-cizgi: var(--murekkep); --koyu-zemin: var(--kara); --bilgi-zemin: var(--mavi);
 
   --f-baslik: 'Overpass', 'Trebuchet MS', sans-serif;
   --f-metin: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
@@ -18,4 +21,12 @@
   --icerik: 1200px; --bosluk: 24px;
   --kenar: max(24px, calc(50% - var(--icerik) / 2));
   --egri: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* Koyu tema: isiklari sonmus koridor. Zemin siyah, yonlendirme cizgisi sari. */
+:root[data-tema='koyu'] {
+  color-scheme: dark;
+  --murekkep: #F1F5F2; --beyaz: #131A17; --zemin: #1D2723; --cizgi: #3B4842; --metin2: #B5C2BB; --pasif: #2C3833; --pasif-metin: #93A099;
+  --mavi: #93AFFF; --kirmizi: #FF8C75; --yesil: #45C795;
+  --ana-zemin: #0A0F0D; --ana-cizgi: var(--sari); --koyu-zemin: #1D2723; --bilgi-zemin: #152A66;
 }

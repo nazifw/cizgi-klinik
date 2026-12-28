@@ -48,7 +48,7 @@ export const yollar = {
 
 export const m = {
   tr: {
-    atla: 'İçeriğe geç', menu: 'Menü', menuAc: 'Menüyü aç', menuKapat: 'Menüyü kapat', ana: 'Ana sayfa', cizgiler: 'Çizgiler', online: 'Online muayene', nasil: 'Nasıl işler', iletisim: 'İletişim', randevu: 'Randevu al', dil: 'Dil', dk: 'dk', dakika: 'dakika', durak: 'durak',
+    atla: 'İçeriğe geç', menu: 'Menü', menuAc: 'Menüyü aç', menuKapat: 'Menüyü kapat', ana: 'Ana sayfa', cizgiler: 'Çizgiler', online: 'Online muayene', nasil: 'Nasıl işler', iletisim: 'İletişim', randevu: 'Randevu al', dil: 'Dil', koyuTema: 'Koyu tema', dk: 'dk', dakika: 'dakika', durak: 'durak',
     saatlerimiz: ['Hafta içi 08.00-19.00', 'Cumartesi 09.00-14.00'], adres: 'Örnek Mah. Çizgi Sok. 1', sayfalar: 'Sayfalar', klinik: 'Klinik',
     not: 'Çizgi Klinik kurgusal bir öğrenci projesidir. Gerçek bir sağlık kuruluşu değildir.', gorseller: 'Fotoğraflar: W.carter (CC0), Tony Webster (CC BY 2.0) ve Ken Teegardin (CC BY-SA 2.0), Wikimedia Commons.',
     h1: ['Çizgiyi takip edin,', 'sıranızı bilin.'], ziyaretKisa: { 'Planınız': 'Sonraki adımlar yazılı olarak telefonunuzda.' } as Record<string, string>, ornekKisa: 'örnek takvim', heroKisa: 'Hangi oda, kaç dakika, sırada ne var: göz muayeneniz siz gelmeden belli.', hero: 'Göz muayeneniz siz gelmeden bellidir: hangi oda, kaç dakika, sırada ne var. Saatinizi çizgiden seçin.',
@@ -68,7 +68,7 @@ export const m = {
     kayip: 'Çizgi burada bitiyor.', kayipMetin: 'Aradığınız sayfa taşınmış ya da hiç var olmamış. Bir önceki durağa dönelim.', eveDon: 'Ana sayfaya dön',
   },
   en: {
-    atla: 'Skip to content', menu: 'Menu', menuAc: 'Open menu', menuKapat: 'Close menu', ana: 'Home', cizgiler: 'Lines', online: 'Online check', nasil: 'How it works', iletisim: 'Contact', randevu: 'Book a visit', dil: 'Language', dk: 'min', dakika: 'minutes', durak: 'stops',
+    atla: 'Skip to content', menu: 'Menu', menuAc: 'Open menu', menuKapat: 'Close menu', ana: 'Home', cizgiler: 'Lines', online: 'Online check', nasil: 'How it works', iletisim: 'Contact', randevu: 'Book a visit', dil: 'Language', koyuTema: 'Dark theme', dk: 'min', dakika: 'minutes', durak: 'stops',
     saatlerimiz: ['Weekdays 08:00-19:00', 'Saturday 09:00-14:00'], adres: 'Örnek Mah. Çizgi Sok. 1', sayfalar: 'Pages', klinik: 'Clinic',
     not: 'Çizgi Klinik is a fictional student project. It is not a real healthcare provider.', gorseller: 'Photos: W.carter (CC0), Tony Webster (CC BY 2.0) and Ken Teegardin (CC BY-SA 2.0), Wikimedia Commons.',
     h1: ['Follow the line,', 'know your turn.'], ziyaretKisa: { 'Your plan': 'Next steps, written down on your phone.' } as Record<string, string>, ornekKisa: 'sample schedule', heroKisa: 'Which room, how many minutes, what comes next: your eye exam, known before you arrive.', hero: 'Your eye exam is mapped before you arrive: which room, how many minutes, what comes next. Pick your time on the line.',
