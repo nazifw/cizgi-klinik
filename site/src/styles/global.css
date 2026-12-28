@@ -139,11 +139,14 @@ aside { background: var(--zemin); border-radius: var(--k3); padding: 28px 24px; 
 .soru ul { margin: 20px 0 28px; } .soru ul li { position: relative; padding: 6px 0 6px 28px; } .soru ul li::before { content: ''; position: absolute; left: 0; top: 13px; width: 14px; height: 14px; border: 4px solid var(--murekkep); border-radius: 50%; }
 .sahne:has(.kart) { height: 264px; padding: 24px 0 0; align-items: start; } .kart { display: flex; align-items: flex-start; aspect-ratio: 53.98 / 85.6; padding: 16px 20px; border-radius: 12px; background: var(--kara); color: var(--ak); font: 800 1.25rem/1 var(--f-baslik); } .ayar { display: block; margin-top: 20px; font-weight: 700; } .ayar input { display: block; width: 100%; height: 44px; margin: 0; }
 .harf { fill: var(--kara); } .levha { width: min(100%, 440px); height: auto; } .amsler { width: min(100%, 440px); height: auto; } .amsler path { stroke: var(--kara); stroke-width: .35; fill: none; }
+.soluk { width: min(44%, 200px); aspect-ratio: 1; } .cark { width: min(100%, 440px); height: auto; } .cark path { stroke: var(--kara); stroke-width: .7; fill: none; } .cark text { font: 700 5px var(--f-baslik); fill: var(--kara); text-anchor: middle; dominant-baseline: central; } .belirti { max-width: 14ch; font: 800 clamp(1.875rem, 1.4rem + 2vw, 3rem)/1.12 var(--f-baslik); text-align: center; text-wrap: balance; }
 .yonler { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; } .yon, .sayi { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 60px; padding: 8px 12px; border: 2px solid var(--murekkep); border-radius: var(--k1); background: var(--beyaz); font-weight: 700; transition: background-color .2s, color .2s; } .yon:hover, .sayi:hover { background: var(--murekkep); color: var(--beyaz); } .yon:active, .sayi:active { transform: translateY(1px); }
 .yon svg { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; } .soru .ipucu { font-size: 1rem; } .soru > .btn { margin-top: 20px; } .soru > .btn, .cevaplar .btn { width: 100%; min-height: 56px; white-space: normal; text-align: center; padding-inline: 20px; }
 .sayilar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; } .sayi { font: 800 1.75rem/1 var(--f-baslik); min-height: 72px; } .cevaplar { display: grid; gap: 12px; margin-top: 24px; }
 .sonuc { margin-top: 20px; } .dokum { margin: 0; padding: 12px 24px; border-radius: var(--k3); background: var(--zemin); } .dokum > div { padding-block: 18px; } .dokum > div + div { border-top: 2px solid var(--cizgi); } .dokum dt { display: flex; align-items: center; gap: 14px; font: 700 1.375rem/1.2 var(--f-baslik); } .dokum .halka { --cap: 26px; --kalin: 6px; } .dokum dd { margin: 6px 0 0 40px; color: var(--metin2); white-space: pre-line; }
 .sim-acil { margin-top: 40px; padding-top: 20px; border-top: 2px solid var(--cizgi); color: var(--kirmizi); font-weight: 700; } .sim-js { font-weight: 700; }
+
+@media (max-width: 767px) { .ilerleme .halka { --cap: 26px; --kalin: 6px; margin-block: 12px; } .ilerleme [aria-current] .halka { --cap: 42px; --kalin: 8px; margin-block: 4px; } }
 
 @media (min-width: 768px) {
   .sahne:has(.kart) { height: auto; padding: 20px; align-items: center; } .kart { aspect-ratio: 85.6 / 53.98; align-items: flex-end; }
@@ -210,3 +213,5 @@ aside { background: var(--zemin); border-radius: var(--k3); padding: 28px 24px; 
   }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
+/* Dokunmatik ekranda son basilan dugme secili gibi kalmasin */
+@media (hover: none) { .btn.ikincil:hover, .yon:hover, .sayi:hover { background: var(--beyaz); color: var(--murekkep); border-color: var(--murekkep); } }
