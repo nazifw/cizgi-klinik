@@ -8,12 +8,23 @@ Kurgusal bir akıllı göz kliniği için iki dilli (Türkçe / İngilizce), mob
 
 ## Online ön muayene simülasyonu
 
-`/online-muayene/` sayfasında beş durak vardır: ekran ayarı, harf yönü, renkler, çizgiler (Amsler karesi) ve özet. Renk levhaları tarayıcıda çizilir. Simülasyon tanı koymaz; yanıtlar kaydedilmez ve gönderilmez. Kod: `site/src/lib/sim.ts`.
+`/online-muayene/` sayfasında sekiz durak vardır: ekran ayarı, harf yönü, kontrast, renkler, çizgiler (Amsler karesi), astigmat çarkı, göz yorgunluğu ve özet. Renk levhaları tarayıcıda çizilir. Simülasyon tanı koymaz; yanıtlar kaydedilmez ve gönderilmez. Kod: `site/src/lib/sim.ts`.
+
+## Randevu takibi
+
+İletişim formundan alınan randevu `/randevularim/` sayfasında durak durak izlenir; saati değiştirilebilir, iptal edilebilir, takvime (.ics) eklenebilir. Sunucu yoktur: yalnızca hizmet, tarih, saat, durum ve randevu kodu tarayıcıda (localStorage) durur. Ad, telefon ve e-posta saklanmaz. Klinikteki ilerleme bir canlandırmadır. Kod: `site/src/lib/randevu.ts`, `takip.ts`.
+
+## Etkileşimli görseller ve tema
+
+- Klinik kat planı: her hizmetin çizgisi odalardan geçer (`Plan.astro`)
+- Göz kesiti ve hangi durakta neye bakıldığı (`Goz.astro`)
+- Miyop, hipermetrop, katarakt ve glokom için temsili görme canlandırması (`Manzara.astro`)
+- Açık ve koyu tema; seçim tarayıcıda hatırlanır (`tema.ts`)
 
 ## Teknolojiler
 
 - [Astro](https://astro.build) (statik çıktı), TypeScript, saf CSS
-- Tasarım değişkenleri: `site/src/styles/tokens.css` (stil rehberiyle aynı değerler)
+- Tasarım değişkenleri: `site/src/styles/tokens.css` (açık tema stil rehberiyle aynı değerleri kullanır)
 - GitHub Actions ve GitHub Pages
 - Photoshop ExtendScript: `tasarim/kaynak/` (PSD'leri üreten kaynak dosyalar)
 

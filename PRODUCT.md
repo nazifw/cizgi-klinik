@@ -26,9 +26,11 @@ Universite final odevi. Ayni tasarim iki derste kullanilir: Grafik Animasyon 1 (
 
 ## Capabilities and Constraints
 - Masaustu 1440 px, 12 kolon; mobil 390x844 px.
-- Ana sayfa, 4 hizmet sayfasi, nasil isler, online on muayene, iletisim, 404; tamami TR ve EN.
-- Online on muayene simulasyonu: 5 durak, tani koymaz, yanit saklamaz. Belirti bildirilirse hekime yonlendirir.
+- Ana sayfa, 4 hizmet sayfasi, nasil isler, online on muayene, randevularim, iletisim, 404; tamami TR ve EN.
+- Online on muayene simulasyonu: 8 durak, tani koymaz, yanit saklamaz. Belirti bildirilirse hekime yonlendirir.
 - Form gercek gonderim yapmaz; bunu kullaniciya acikca soyler.
+- Randevu takibi sunucusuzdur: kayit localStorage'da durur, ad/telefon/e-posta saklanmaz.
+- Iletisim: kurgusal adres (Muratpasa, Antalya), proje sahibinin telefonu ve e-postasi (29.12.2026 kullanici karari).
 - PSD dosya ve katman adlarinda Turkce karakter kullanilmaz.
 
 ## Evidence on Hand
