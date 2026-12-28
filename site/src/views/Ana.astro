@@ -1,8 +1,9 @@
 ---
 import Layout from '../components/Layout.astro'; import Buton from '../components/Buton.astro'; import Durak from '../components/Durak.astro'; import Kapanis from '../components/Kapanis.astro'; import Gorsel from '../components/Gorsel.astro';
+import Manzara from '../components/Manzara.astro';
 import koridor from '../assets/koridor.jpg'; import muayene from '../assets/muayene.jpg';
-import { m, yol, yollar, cizgiler, sure, saatler, saatYaz, bitis, type Dil } from '../lib/icerik'; import { o, E_YOLU } from '../lib/online';
-const { dil } = Astro.props as { dil: Dil }; const t = m[dil];
+import { m, gt, yol, yollar, cizgiler, sure, saatler, saatYaz, bitis, type Dil } from '../lib/icerik'; import { o, E_YOLU } from '../lib/online';
+const { dil } = Astro.props as { dil: Dil }; const t = m[dil], g = gt[dil];
 const ck = cizgiler[1]!; let top = 0;
 const zaman = ck.duraklar[dil].map((d) => { const s = `00.${String(top).padStart(2, '0')}`; top += d.dk; return { ...d, kisa: t.ziyaretKisa[d.ad] ?? d.kisa, s: saatYaz(s, dil) }; });
 const meta = dil === 'tr' ? { b: 'Çizgi Klinik | Durak durak planlanan akıllı göz kliniği', a: 'Randevunuzu çizgiden seçin; hangi odada, kaç dakika ve sırada ne olduğunu gelmeden bilin. Göz muayenesi, çocuk göz, kontakt lens ve lazer ön muayene.' } : { b: 'Çizgi Klinik | A smart eye clinic, planned stop by stop', a: 'Pick your time on the line and know the room, the minutes and what comes next before you arrive. Eye exams, children’s eyes, contact lenses and laser assessment.' };
@@ -35,6 +36,11 @@ const veri = cizgiler.map((c) => ({ id: c.id, ad: c.ad[dil], dk: sure(c), n: c.d
   <section class="evden" aria-labelledby="evden-b"><div class="kap evden-ic"><div><h2 id="evden-b">{o[dil].tanitim[0]}</h2><p class="buyuk">{o[dil].tanitim[1]}</p><Buton tur="ikincil" href={yol(yollar.online[dil])}>{o[dil].tanitim[2]}</Buton></div>
     <div class="evden-harf" aria-hidden="true">{[180, 110, 66, 40, 24].map((b, i) => <svg viewBox="0 0 5 5" style={`--b:${b};rotate:${[0, 90, 180, 270, 0][i]}deg`}><path d={E_YOLU} /></svg>)}</div></div></section>
 
+  <section class="bakis" aria-labelledby="bak-b" data-secici data-secili="net"><div class="kap iki"><h2 id="bak-b">{g.bak[0]}<br />{g.bak[1]}</h2><p class="buyuk">{g.bakMetin}</p></div>
+    <div class="kap"><div class="bakis-sahne"><Manzara alt={g.bakAlt} tabela={g.tabela} kart={g.kart} /></div>
+      <div class="bakis-alt"><fieldset class="secenekler"><legend class="gizli">{g.bakSec}</legend>{g.durum.map(([id, ad], i) => <label class="sekme"><input type="radio" name="durum" value={id} checked={i === 0} /><span>{ad}</span></label>)}</fieldset><label class="ayar"><span>{g.etki}</span><input type="range" min="10" max="100" value="70" disabled /></label></div>
+      <div aria-live="polite">{g.durum.map(([id, , yazi], i) => <p class="aciklama buyuk" data-p={id} hidden={i !== 0}>{yazi}</p>)}</div><p class="ipucu">{g.bakNot}</p></div></section>
+
   <section class="telefonda" aria-labelledby="tel-b">
     <div class="telefonda-metin"><h2 id="tel-b">{t.tel[0]}<br />{t.tel[1]}</h2><p class="buyuk">{t.telMetin}</p>
       <div class="bildirim" style="--renk:var(--yesil)"><Durak /><div><h3>{t.simdi}</h3><p>{t.simdiMetin}</p></div></div></div>
@@ -43,6 +49,7 @@ const veri = cizgiler.map((c) => ({ id: c.id, ad: c.ad[dil], dk: sure(c), n: c.d
   <Kapanis dil={dil} />
 </Layout>
 <script>
+  import '../lib/gorsel';
   const f = document.querySelector<HTMLFormElement>('.secici')!; const s = f.dataset; const veri = JSON.parse(s.veri!);
   const yaz = (x: string) => (s.dil === 'tr' ? x : x.replace('.', ':'));
   const son = (x: string, dk: number) => { const [a, b] = x.split('.').map(Number); const t = a * 60 + b + dk; return yaz(`${String(Math.floor(t / 60)).padStart(2, '0')}.${String(t % 60).padStart(2, '0')}`); };

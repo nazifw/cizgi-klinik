@@ -1,0 +1,16 @@
+---
+// Antalya korfezini andiran, bu proje icin cizilmis temsili sahne. "uzak" ve "yakin" ayri bulaniklasir.
+const { alt, kart, tabela } = Astro.props;
+---
+<svg class="manzara" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label={alt}>
+  <g class="uzak"><path fill="#BFE0EE" d="M-40 -40H1240V640H-40Z" /><circle cx="860" cy="120" r="52" fill="#FFC61A" />
+    <path fill="#8FB4C9" d="M0 330L0 250L120 170L210 230L330 110L450 220L560 150L700 260L840 205L1000 280L1200 240L1200 330Z" /><path fill="#5E8CA8" d="M0 340L0 300L160 235L300 290L420 220L560 300L760 280L960 310L1200 295L1200 340Z" />
+    <path fill="#1F7FA6" d="M-40 325H1240V640H-40Z" /><path stroke="#BFE0EE" stroke-width="4" stroke-linecap="round" d="M330 372h70M520 398h110M700 362h60M260 430h90M610 446h80M820 410h70" />
+    <path fill="#FFFFFF" d="M560 352V268L612 352ZM552 352V286L520 352Z" /><path fill="#C2331B" d="M508 358H624L606 378H526Z" />
+    <path fill="#C9A66B" d="M1240 300L1010 300L980 340L1000 380L950 430L970 500L900 640H1240Z" /><path fill="#0B7348" d="M1240 270H1030L1000 312H1240Z" />
+    <path fill="#F4EFE4" d="M1050 170H1130V300H1050ZM1140 210H1210V300H1140Z" /><path fill="#C2331B" d="M1040 170L1090 130L1140 170Z" /><path fill="#17201C" d="M1066 194h16v22h-16zM1098 194h16v22h-16zM1066 238h16v22h-16zM1098 238h16v22h-16zM1156 230h14v20h-14zM1182 230h14v20h-14z" />
+    <path fill="#E3D6BB" d="M-40 470C200 440 420 470 640 520S900 560 960 640H-40Z" />
+    <path fill="none" stroke="#6B4A2B" stroke-width="16" stroke-linecap="round" d="M120 500C126 400 116 330 140 250" /><path fill="none" stroke="#0B7348" stroke-width="16" stroke-linecap="round" d="M140 250C100 210 50 220 26 262M140 250C110 180 60 170 30 180M140 250C160 180 210 170 244 186M140 250C190 216 240 232 256 276M140 250C144 200 150 180 170 150" />
+    <path fill="#17201C" d="M330 330h12v190h-12zM486 330h12v190h-12z" /><rect x="290" y="236" width="248" height="112" rx="10" fill="#17201C" /><path fill="#FFC61A" d="M290 318h248v10H290z" /><text x="414" y="296" fill="#FFFFFF" font-size="44">{tabela}</text></g>
+  <g class="yakin"><rect x="700" y="330" width="230" height="330" rx="30" fill="#17201C" /><rect x="714" y="346" width="202" height="314" rx="18" fill="#FFFFFF" /><path stroke="#0B7348" stroke-width="10" d="M752 440V620" /><g fill="#FFFFFF" stroke="#0B7348" stroke-width="8"><circle cx="752" cy="440" r="13" /><circle cx="752" cy="500" r="13" /><circle cx="752" cy="560" r="13" /></g><text x="736" y="396" text-anchor="start" fill="#17201C" font-size="26">{kart[0]}</text><g fill="#17201C" font-size="19" text-anchor="start"><text x="780" y="447">{kart[1]}</text><text x="780" y="507">{kart[2]}</text><text x="780" y="567">{kart[3]}</text></g></g>
+</svg>
